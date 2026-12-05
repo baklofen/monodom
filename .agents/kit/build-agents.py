@@ -118,13 +118,13 @@ def team_text(agents, team):
     return "\n".join(lines)
 
 
-def images_text(images):
-    rows = [f"- {k} — `{v}`" for k, v in images.items() if k != "default"]
-    return ("\n\n## Модели изображений\n\n`generate_image`, параметр `model` — по назначению картинки (скилл `media-modx`):\n"
-            + "\n".join(rows) + "\n")
+def images_text(images, when):
+    rows = [f"- {k} — {when[k]}: `{v}`" if when.get(k) else f"- {k}: `{v}`" for k, v in images.items()]
+    return ("\n\n## Модели изображений\n\n`generate_image`, параметр `model` — по назначению картинки (скилл `media-modx`); "
+            "назначение неочевидно — в списке для человека дай два варианта:\n" + "\n".join(rows) + "\n")
 
 
-def body_text(a, agents, team, images=None):
+def body_text(a, agents, team, images=None, when=None):
     if a["mode"] == "primary":
         return a["body"].replace("{{TEAM}}", team_text(agents, team))
     skills = ", ".join(f"`{x}`" for x in a["skills"])
@@ -136,7 +136,7 @@ def body_text(a, agents, team, images=None):
             "## Роли\n\n" + "\n".join("- " + r.strip().replace("\n", " ") for r in a["roles"]) + "\n\n"
             "Итог родителю коротко: что сделано, файлы, как проверено, изменения для деплоя, вопросы к человеку.\n")
     if images and "media-modx" in a["skills"]:
-        head += images_text(images)
+        head += images_text(images, when or {})
     return head
 
 
@@ -255,7 +255,7 @@ def main():
     team = o.team or read_team()
     agents = merge_team(agents, team)
     images = models.get("images", {})
-    bodies = {a["name"]: body_text(a, agents, team, images) for a in agents}
+    bodies = {a["name"]: body_text(a, agents, team, images, models.get("images_when", {})) for a in agents}
     print(f"  состав команды: {team} ({len(agents)} агентов)")
     targets = o.only.split(",")
     if "opencode" in targets:

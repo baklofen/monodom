@@ -20,12 +20,13 @@ developer_instructions = '''
 
 ## Модели изображений
 
-`generate_image`, параметр `model` — по назначению картинки (скилл `media-modx`):
-- photo — `openrouter/bytedance-seed/seedream-5-5`
-- banner — `openrouter/openai/gpt-image-2.6-flare`
-- vector — `openrouter/recraft/recraft-v4.1-flash-v2`
-- edit — `openrouter/google/gemini-nano-banana-2.1`
-- draft — `openrouter/qwen/qwen-image-2.1-turbo`
+`generate_image`, параметр `model` — по назначению картинки (скилл `media-modx`); назначение неочевидно — в списке для человека дай два варианта:
+- default — общие картинки и иллюстрации, если не подходит ни одна строка ниже: `openrouter/black-forest-labs/flux-3-1-image`
+- photo — фотореализм: интерьер, сцена, природа, фон: `openrouter/bytedance-seed/seedream-5-5`
+- banner — баннер или макет, где важна композиция; надписи на картинке: `openrouter/openai/gpt-image-2.6-flare`
+- vector — иконки, плоские иллюстрации, вектор, паттерны: `openrouter/recraft/recraft-v4.1-flash-v2`
+- edit — правка по референсу: фото клиента в новой сцене, замена фона: `openrouter/google/gemini-nano-banana-2.1`
+- draft — быстрые дешёвые заглушки до фото клиента: `openrouter/qwen/qwen-image-2.1-turbo`
 
 ## Зона записи
 

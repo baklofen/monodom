@@ -69,3 +69,12 @@ banner  = "openrouter/openai/gpt-image-2.6-flare"
 vector  = "openrouter/recraft/recraft-v4.1-flash-v2"
 edit    = "openrouter/google/gemini-nano-banana-2.1"
 draft   = "openrouter/qwen/qwen-image-2.1-turbo"
+
+# Когда брать модель (попадает в описание агентов рядом с id).
+[images_when]
+default = "общие картинки и иллюстрации, если не подходит ни одна строка ниже"
+photo   = "фотореализм: интерьер, сцена, природа, фон"
+banner  = "баннер или макет, где важна композиция; надписи на картинке"
+vector  = "иконки, плоские иллюстрации, вектор, паттерны"
+edit    = "правка по референсу: фото клиента в новой сцене, замена фона"
+draft   = "быстрые дешёвые заглушки до фото клиента"

@@ -43,6 +43,12 @@ done
 
 # models.toml — выбор проекта: при --update остаётся прежним; новую секцию [images] добавляем из набора.
 if [ -n "$MODELS" ]; then
+  if ! grep -q '^\[images_when\]' "$MODELS"; then
+    if grep -q '^\[images\]' "$MODELS"; then
+      printf '\n' >> "$MODELS"; sed -n '/^# Когда брать модель/,$p' "$SRC/.agents/agents/models.toml" >> "$MODELS"
+      echo "  models.toml: добавлена секция [images_when]"
+    fi
+  fi
   if ! grep -q '^\[images\]' "$MODELS"; then
     printf '\n' >> "$MODELS"; sed -n '/^# Модели генерации картинок/,$p' "$SRC/.agents/agents/models.toml" >> "$MODELS"
     echo "  models.toml: добавлена секция [images]"
