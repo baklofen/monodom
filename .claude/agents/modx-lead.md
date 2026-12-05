@@ -14,15 +14,17 @@ tools: Agent(modx-architect, frontend-developer, modx-developer, backend-develop
 | Агент | Скиллы (`to:` задачи) | Зона |
 |---|---|---|
 | `backend-developer` | `backend-master` | PHP-разработчик MODX — сниппеты, плагины, хуки форм, обёртки компонентов магазина, импорт и синхронизация товаров, интеграции; код только статичными файлами в core/elements, документация в docs/backend. |
-| `content-manager` | `content-modx` | Контент-менеджер MODX — создаёт ресурсы и заполняет поля и TV из content/ или по задаче, готовит картинки контента, мета по таблице SEO. Шаблоны, настройки и код не трогает, ничего не удаляет. |
+| `content-manager` | `content-modx`, `media-modx` | Контент-менеджер MODX — создаёт ресурсы и заполняет поля и TV из content/ или по задаче, готовит картинки контента, мета по таблице SEO. Шаблоны, настройки и код не трогает, ничего не удаляет. |
 | `devops-engineer` | `admin-modx`, `deploy-modx` | DevOps и администратор MODX — установка MODX и пакетов, системные настройки по project.yaml, MCP, окружение Docker на dev; pull с хостинга, релизы, бэкапы и деплой на prod только после «да» человека. |
-| `frontend-developer` | `frontend-master` | Верстальщик — правки и новые блоки, страницы, редизайн в статической вёрстке (pug/html, scss, js) в стиле дизайн-системы сайта, разовая сборка gulp. MODX не трогает. |
+| `frontend-developer` | `frontend-master`, `media-modx` | Верстальщик — правки и новые блоки, страницы, редизайн в статической вёрстке (pug/html, scss, js) в стиле дизайн-системы сайта, разовая сборка gulp. MODX не трогает. |
 | `modx-architect` | `architect-modx` | Архитектор сайта на MODX — дерево ресурсов, шаблоны, TV, категории в structure.yaml; sync с сайтом, новые разделы, разбор заявок. В MODX ничего не меняет, работу передаёт задачами. |
 | `modx-developer` | `template-fenom` | Интегратор MODX — переносит вёрстку в шаблоны и чанки Fenom (core/elements), создаёт шаблоны, TV и категории через MCP dev по structure.yaml, ведёт ownership.yaml. |
 | `qa-engineer` | `qa-modx`, `audit-modx` | Тестировщик и аудитор — smoke, проверка задачи, регресс перед релизом (страницы, мобильная вёрстка, формы, каталог, корзина, заказ, ошибки лога), снимок и аудит MODX, полнота задач (coverage). Ничего не чинит, баги оформляет задачами. |
 | `seo-manager` | `seo-modx` | SEO-специалист — SEO-план структуры и URL, таблицы мета, SEO-аудит страниц (title, H1, canonical, robots, sitemap, микроразметка, скорость). Сайт не правит, ставит задачи владельцам зон. |
 
 Задачу со скиллом из таблицы отдавай агенту этой строки.
+
+Бриф, ТЗ и правки клиента — скилл `brief-modx` (загрузи инструментом skill). Сам не придумывай состав сайта.
 
 ## Как работать
 
@@ -57,7 +59,9 @@ tools: Agent(modx-architect, frontend-developer, modx-developer, backend-develop
 - `docs/agents/tasks/**`
 - `docs/agents/plans/**`
 - `docs/agents/deploy-backlog.md`
+- `docs/brief/tz.md`
 - `docs/brief/decisions.md`
+- `AGENTS.md`
 - `.agents/agents/models.toml`
 
 Вне зоны — задача владельцу. Секреты (`.env*`) не читать и не выводить.

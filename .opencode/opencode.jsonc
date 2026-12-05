@@ -1,0 +1,5 @@
+// СГЕНЕРИРОВАНО .agents/kit/build-agents.py из .agents/agents/models.toml ([images].default) — не править.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "experimental": { "image_generate": { "model": "openrouter/black-forest-labs/flux-3-1-image" } }
+}

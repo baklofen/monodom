@@ -8,7 +8,8 @@
 #                      docs/agents/tasks/_TEMPLATE.md, docs/agents/releases/_TEMPLATE.md
 # Только для нового:   AGENTS.md, docs/agents/tasks/_INDEX.md, deploy-backlog.md, ownership.yaml,
 #                      dev-only.txt, docs/brief/decisions.md — из .agents/kit/templates/ (существующие не перезаписывает)
-# Выжимки API пакетов (.agents/skills/backend-master/reference/packages/) при --update сливаются, а не затираются.
+# При --update не затираются: выжимки API пакетов (.agents/skills/backend-master/reference/packages/, сливаются)
+# и .agents/agents/models.toml (модели проекта).
 # Затем собирает агентов для OpenCode, Claude Code и Codex (build-agents.py).
 set -euo pipefail
 
@@ -26,6 +27,8 @@ mkdir -p "$DST/.agents" "$DST/docs/agents/tasks" "$DST/docs/agents/releases" "$D
 # Выжимки API пакетов накапливаются в каждом проекте: при обновлении не затираем их, а сливаем.
 PKG="skills/backend-master/reference/packages"
 KEEP=""
+MODELS=""
+[ "$MODE" = "--update" ] && [ -f "$DST/.agents/agents/models.toml" ] && { MODELS="$(mktemp)"; cp "$DST/.agents/agents/models.toml" "$MODELS"; }
 if [ -d "$DST/.agents/$PKG" ]; then
   KEEP="$(mktemp -d)"
   cp -r "$DST/.agents/$PKG/." "$KEEP/"
@@ -37,6 +40,16 @@ for d in skills agents kit archive; do
   cp -r "$SRC/.agents/$d" "$DST/.agents/$d"
   echo "  .agents/$d"
 done
+
+# models.toml — выбор проекта: при --update остаётся прежним; новую секцию [images] добавляем из набора.
+if [ -n "$MODELS" ]; then
+  if ! grep -q '^\[images\]' "$MODELS"; then
+    printf '\n' >> "$MODELS"; sed -n '/^# Модели генерации картинок/,$p' "$SRC/.agents/agents/models.toml" >> "$MODELS"
+    echo "  models.toml: добавлена секция [images]"
+  fi
+  cp "$MODELS" "$DST/.agents/agents/models.toml"; rm -f "$MODELS"
+  echo "  models.toml проекта сохранён"
+fi
 
 if [ -n "$KEEP" ]; then
   mkdir -p "$DST/.agents/$PKG"

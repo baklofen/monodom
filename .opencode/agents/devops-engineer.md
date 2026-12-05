@@ -247,6 +247,9 @@ permissions:
   - action: skill
     resource: "deploy-modx"
     effect: allow
+  - action: generate_image
+    resource: "*"
+    effect: deny
   - action: subagent
     resource: "*"
     effect: deny

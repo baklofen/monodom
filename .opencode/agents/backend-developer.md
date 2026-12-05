@@ -235,6 +235,9 @@ permissions:
   - action: skill
     resource: "backend-master"
     effect: allow
+  - action: generate_image
+    resource: "*"
+    effect: deny
   - action: subagent
     resource: "*"
     effect: deny

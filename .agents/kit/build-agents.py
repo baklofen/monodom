@@ -118,7 +118,13 @@ def team_text(agents, team):
     return "\n".join(lines)
 
 
-def body_text(a, agents, team):
+def images_text(images):
+    rows = [f"- {k} — `{v}`" for k, v in images.items() if k != "default"]
+    return ("\n\n## Модели изображений\n\n`generate_image`, параметр `model` — по назначению картинки (скилл `media-modx`):\n"
+            + "\n".join(rows) + "\n")
+
+
+def body_text(a, agents, team, images=None):
     if a["mode"] == "primary":
         return a["body"].replace("{{TEAM}}", team_text(agents, team))
     skills = ", ".join(f"`{x}`" for x in a["skills"])
@@ -129,6 +135,8 @@ def body_text(a, agents, team):
             "`docs/agents/PROTOCOL.md` — только разделы, на которые ссылается скилл.\n\n"
             "## Роли\n\n" + "\n".join("- " + r.strip().replace("\n", " ") for r in a["roles"]) + "\n\n"
             "Итог родителю коротко: что сделано, файлы, как проверено, изменения для деплоя, вопросы к человеку.\n")
+    if images and "media-modx" in a["skills"]:
+        head += images_text(images)
     return head
 
 
@@ -173,6 +181,7 @@ def build_opencode(a, model, body):
     perms += [("shell", c, "deny") for c in COMMON_SHELL_DENY]
     perms += [("shell", c, "ask") for c in a["shell_ask"]]
     perms += [("skill", "*", "deny")] + [("skill", x, "allow") for x in a["skills"]]
+    perms += [("generate_image", "*", "allow" if "media-modx" in a["skills"] else "deny")]
     perms += [("subagent", "*", "deny")]
     if a["subagents"]:
         perms += [("subagent", s, "allow") for s in a["subagents"] + ["explore"]]
@@ -190,7 +199,7 @@ def build_claude(a, model, body):
     out = ["---", header_comment(a), f"name: {a['name']}", f"description: {q(a['description'])}"]
     if model:
         out.append(f"model: {model}")
-    if len(a["skills"]) == 1:
+    if len(a["skills"]) == 1 and a["mode"] != "primary":
         out.append("skills: [" + a["skills"][0] + "]")  # несколько скиллов не предзагружаем — грузит по задаче
     if a["subagents"]:
         out.append("tools: Agent(" + ", ".join(a["subagents"]) + "), Read, Grep, Glob, Bash, Edit, Write, Skill")
@@ -245,7 +254,8 @@ def main():
                 print(f"  ВНИМАНИЕ: {a['name']}: скилла {s} нет в .agents/skills/")
     team = o.team or read_team()
     agents = merge_team(agents, team)
-    bodies = {a["name"]: body_text(a, agents, team) for a in agents}
+    images = models.get("images", {})
+    bodies = {a["name"]: body_text(a, agents, team, images) for a in agents}
     print(f"  состав команды: {team} ({len(agents)} агентов)")
     targets = o.only.split(",")
     if "opencode" in targets:
@@ -254,6 +264,13 @@ def main():
         write_all(os.path.join(ROOT, ".opencode", "agents"),
                   {f"{a['name']}.md": build_opencode(a, table.get(a["name"]), bodies[a["name"]]) for a in agents}, ".md")
         print(f"  профиль моделей OpenCode: {profile}")
+        if images.get("default"):
+            cfg = os.path.join(ROOT, ".opencode", "opencode.jsonc")
+            with open(cfg, "w", encoding="utf-8") as f:
+                f.write(f"// {MARK} из .agents/agents/models.toml ([images].default) — не править.\n"
+                        '{\n  "$schema": "https://opencode.ai/config.json",\n'
+                        f'  "experimental": {{ "image_generate": {{ "model": {q(images["default"])} }} }}\n}}\n')
+            print("  .opencode/opencode.jsonc: модель генерации картинок по умолчанию")
     if "claude" in targets:
         write_all(os.path.join(ROOT, ".claude", "agents"),
                   {f"{a['name']}.md": build_claude(a, models["claude"].get(a["name"]), bodies[a["name"]]) for a in agents}, ".md")

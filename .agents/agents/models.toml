@@ -58,3 +58,14 @@ content-manager    = "gpt-6-luna:high"
 seo-manager        = "gpt-6-luna:high"
 qa-engineer        = "gpt-6-luna:high"
 devops-engineer    = "gpt-6.2-sol:high"
+
+# Модели генерации картинок (только для агентов со скиллом media-modx; generate_image, параметр model).
+# Назначение → id (проверить: opencode models, тип image). default — модель по умолчанию в OpenCode.
+# Для Claude Code и Codex: scripts/gen-image.sh (ключ OPENROUTER_API_KEY в .env).
+[images]
+default = "openrouter/black-forest-labs/flux-3-1-image"
+photo   = "openrouter/bytedance-seed/seedream-5-5"
+banner  = "openrouter/openai/gpt-image-2.6-flare"
+vector  = "openrouter/recraft/recraft-v4.1-flash-v2"
+edit    = "openrouter/google/gemini-nano-banana-2.1"
+draft   = "openrouter/qwen/qwen-image-2.1-turbo"
