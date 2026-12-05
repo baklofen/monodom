@@ -1,0 +1,93 @@
+section.order
+  .container
+    .promo
+      nav.promo__breadcrumbs.breadcrumbs
+        ul.breadcrumbs__list
+          li.breadcrumbs__unit
+            a.breadcrumbs__link(href="#") Главная
+          li.breadcrumbs__unit
+            a.breadcrumbs__link.is-active(href="#") Оформление заказа
+      h1.promo__title Оформление заказа
+    .order__wrapper
+      form.order__inner
+        .order__item.order-item 
+          p.order__item-title Платежные реквизиты
+          .order__labels
+            label.order__label
+              input.order__input(type="text", placeholder="Имя")
+            label.order__label
+              input.order__input(type="text", placeholder="Фамилия")
+            label.order__label(data-phone)
+              input.order__input(type="tel", placeholder="+7 (___) ___-__-__")
+            label.order__label
+              input.order__input(type="email", placeholder="Email")
+            label.order__label.order__label-message
+              <textarea class="order__message" placeholder="Комментарий" rows="4"></textarea>
+        .order__item.order-item 
+          p.order__item-title Способ доставки
+          .order__delivery.order-delivery__labels
+            label.order-delivery__label
+              input.order-delivery__input(type="radio", name="payment", value="1")
+              span.order-delivery__field
+                span.order-delivery__name Курьер СДЭК
+                span.order-delivery__descr от 400р
+            label.order-delivery__label
+              input.order-delivery__input(type="radio", name="payment", value="1")
+              span.order-delivery__field
+                span.order-delivery__name Самовывоз
+                span.order-delivery__descr Бесплатно - СПб, Уманский пер., 71
+            label.order-delivery__label
+              input.order-delivery__input(type="radio", name="payment", value="1")
+              span.order-delivery__field
+                span.order-delivery__name Курьер Яндекс
+                span.order-delivery__descr от 1 200р
+        .order__item.order-item 
+          p.order__item-title Способ оплаты
+          .order__payment.order-payment__labels
+            label.order-payment__label
+              input.order-payment__input(type="radio", name="payment", value="upon-receipt")
+              span.order-payment__field
+                span.order-payment__name При получении
+                span.order-payment__descr Только для самовывоза
+            label.order-payment__label
+              input.order-payment__input(type="radio", name="payment", value="card")
+              span.order-payment__field
+                span.order-payment__name Онлайн-оплата
+                span.order-payment__descr Банковской картой
+            label.order-payment__label
+              input.order-payment__input(type="radio", name="payment", value="yandex")
+              span.order-payment__field
+                span.order-payment__name Яндекс Пэй
+                span.order-payment__descr Для всех видов доставки
+        .order__item.order-item 
+          p.order__agree.order-agree
+            label.order-agree__label
+              input.order-agree__input(type="checkbox")
+              span.order-agree__text Я согласен(-на) с 
+            a.order-agree__link(href="#") Политикой в отношении обработки персональных данных и Пользовательским соглашением.
+          button.order__btn Оформить заказ
+      .order-total
+        p.order-total__title Ваш заказ
+        .order-total__inner
+          .order-total__item
+            img.order-total__item-img(src="./img/product-1.jpg", alt="#")
+            .order-total__item-content
+              p.order-total__item-title Каркас 4 ступени с сеткой ПВЛ × 1
+              button.order-total__item-remove-btn Удалить
+            span.order-total__item-cost 16 800 ₽
+          .order-total__item
+            img.order-total__item-img(src="./img/product-1.jpg", alt="#")
+            .order-total__item-content
+              p.order-total__item-title Мангал разборный 800 × 1
+              button.order-total__item-remove-btn Удалить
+            span.order-total__item-cost 1 100 ₽
+        .order-total__info
+          .order-total__info-unit
+            span.order-total__info-name Сумма
+            span.order-total__info-value 16 800 ₽
+          .order-total__info-unit
+            span.order-total__info-name Доставка
+            span.order-total__info-value Бесплатно
+        .order-total__cost
+          span.order-total__cost-name Сумма заказа
+          span.order-total__cost-value 16 800 ₽

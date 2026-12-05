@@ -1,0 +1,117 @@
+.show-off {
+  padding: 120px 0;
+  &__text {
+    display: flex;
+
+    padding: 40px 0;
+
+    letter-spacing: -0.01em;
+
+    opacity: 0.6;
+
+    color: var(--gray-500);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+
+    font-weight: 700;
+    gap: 32px;
+
+    @include desktop {
+      gap: 24px;
+    }
+
+    @include notebook {
+      gap: 22px;
+    }
+
+    @include landscape {
+      gap: 18px;
+    }
+
+    @include portrait {
+      display: block;
+
+      padding: 0;
+
+      border: none;
+    }
+  }
+  &__text--default {
+    padding: 36px 0 0;
+
+    font-size: 48px;
+    line-height: 1.1;
+
+    @include desktop {
+      padding: 28px 0 0;
+
+      font-size: 38px;
+    }
+
+    @include notebook {
+      padding: 24px 0 0;
+
+      font-size: 34px;
+    }
+
+    @include landscape {
+      padding: 20px 0 0;
+
+      font-size: 26px;
+    }
+
+    @include portrait {
+      display: inline-block;
+
+      letter-spacing: -0.03em;
+
+      font-size: 24px;
+      line-height: 1.2;
+
+      &:first-child {
+        margin: 0 8px 0 0;
+        padding: 0;
+      }
+
+      &:last-child {
+        width: 100%;
+        margin: 12px 0 0;
+        padding: 16px 0 0;
+
+        border-top: 1px solid var(--border);
+      }
+    }
+  }
+  &__text--count {
+    flex-shrink: 0;
+
+    font-size: 152px;
+    line-height: 1;
+
+    @include desktop {
+      font-size: 120px;
+    }
+
+    @include notebook {
+      font-size: 108px;
+    }
+
+    @include landscape {
+      font-size: 85px;
+    }
+
+    @include portrait {
+      letter-spacing: -0.02em;
+
+      font-size: 88px;
+    }
+  }
+
+  @include portrait {
+    margin: 60px 0;
+    padding: 60px 0;
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+}

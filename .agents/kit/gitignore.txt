@@ -1,0 +1,23 @@
+# Строки для .gitignore проекта (строка `Git:` в AGENTS.md, PROTOCOL.md, раздел 14).
+
+# Всегда: локальные настройки клиентов агентов
+.claude/settings.local.json
+.codex/config.local.toml
+
+# Вариант A — агентские файлы в git. Сгенерированные агенты (.opencode/agents, .claude/agents,
+# .codex/agents, ссылка .claude/skills) коммитятся, чтобы агенты работали сразу после clone,
+# но правятся только через .agents/agents/ + python3 .agents/kit/build-agents.py.
+
+# Вариант B — репозиторий сайта клиента, агентские файлы не в git (раскомментировать):
+# AGENTS.md
+# GUIDE.md
+# CLAUDE.md
+# .agents/
+# .claude/
+# .codex/
+# .opencode/
+# opencode.json
+# .mcp.json
+# scripts/mcp-*.sh
+# docs/agents/
+# content/

@@ -1,0 +1,295 @@
+# ==============================================================================
+# project.yaml — СТРУКТУРА САЙТА ДЛЯ АВТОМАТИЗИРОВАННОГО РАЗВОРАЧИВАНИЯ НА MODX 3
+# ==============================================================================
+#
+# Это эталонный файл-образец (project.example.yaml). Чтобы начать новый проект:
+#   1. Скопируй этот файл в project.yaml (в корень проекта, рядом с docker-compose.yml)
+#   2. Скопируй .env.example в .env и заполни домен, порты, пароли,
+#      admin login/email и manager_folder
+#   3. Заполни секции ниже под конкретный сайт
+#   4. Запусти: ./install.sh   (или php /scripts/run.php /project.yaml внутри контейнера)
+#
+# Секреты, домен и порты НЕ хранятся в этом файле — они в .env
+# (шаблон: .env.example). Значения, зависящие от окружения, — только через ${VAR}:
+# у prod свой .env, project.yaml общий.
+#
+# Кто ведёт секции:
+#   modx, db, admin, paths, site, packages, settings, settings_new — конфиг системы,
+#     его ведёт агент admin-modx;
+#   categories, elements, chunks, snippets, templates, tvs, resources (шаги 30–60) —
+#     СТАРТОВАЯ ЗАГОТОВКА нового сайта. После первого разворота структуру ведёт
+#     architect-modx в structure.yaml, а в MODX её создают template-fenom и
+#     content-modx через MCP. Эти секции агенты не обновляют.
+#
+# В значениях можно использовать ${VAR} — они подставятся из .env.
+# Литеральные значения остаются как есть, поэтому ты сам решаешь,
+# что хранить в .env, а что прямо в project.yaml.
+#
+# Все скрипты в /scripts читают этот файл и ИДЕМПОТЕНТНЫ: повторный запуск
+# безопасен — существующие объекты обновляются, а не дублируются.
+#
+# Полный пайплайн (scripts/run.php прогоняет по порядку):
+#   10-install-modx.php       → установка ядра MODX 3 (advanced, кастомный manager)
+#   20-install-packages.php   → установка пакетов через Gitify (base + project)
+#   25-apply-settings.php     → системные настройки
+#   30-create-categories.php  → дерево категорий
+#   40-create-elements.php    → чанки, сниппеты, шаблоны
+#   50-create-tvs.php         → TV с привязкой к категориям и доступом по шаблонам
+#   60-create-resources.php   → дерево ресурсов (страниц) сайта
+#
+# ВАЖНО ДЛЯ АГЕНТА: при ошибке валидации (опечатка в имени категории/шаблона
+# и т.п.) скрипт завершается с ненулевым кодом возврата и печатает список ВСЕХ
+# найденных проблем. Ничего из проблемных элементов не сохраняется — ни
+# частично, ни "временно без категории". Сначала исправь project.yaml,
+# затем перезапусти — повторный запуск безопасен (идемпотентность).
+
+
+# ------------------------------------------------------------------------------
+# 1. Установка ядра MODX (используется шагом 10-install-modx.php)
+# ------------------------------------------------------------------------------
+modx:
+  version: "^3"          # composer-ограничение версии; "^3" = последняя стабильная 3.x
+  # Для существующего проекта версия фиксируется ТОЧНО ("3.1.2"): иначе через
+  # полгода тот же конфиг поставит другую версию, и dev разойдётся с prod.
+  keep_setup_dir: false   # true — временно оставить setup/ после установки (для ручной диагностики)
+
+db:
+  host: db                # имя сервиса в docker-compose.yml, НЕ "localhost"
+  name: ${MYSQL_DATABASE}
+  user: ${MYSQL_USER}
+  password: ${MYSQL_ROOT_PASSWORD}
+  # table_prefix можно оставить литералом или вынести в .env:
+  # table_prefix: ${MODX_TABLE_PREFIX}
+  table_prefix: modx_
+  charset: utf8mb4
+  collation: utf8mb4_general_ci
+
+admin:
+  username: ${MODX_ADMIN_USER}
+  email: ${MODX_ADMIN_EMAIL}
+  password: ${MODX_ADMIN_PASSWORD}
+
+paths:
+  manager_folder: ${MODX_MANAGER_FOLDER}
+  connectors_folder: connectors # обычно не меняется
+
+site:
+  http_host: ${APP_DOMAIN}
+  language: en
+
+
+# ------------------------------------------------------------------------------
+# 2. Пакеты (используется шагом 20-install-packages.php, через Gitify v2)
+# ------------------------------------------------------------------------------
+# Элемент списка — строка (последняя версия с modx.com) или объект:
+#   - name: pdoTools
+#     version: "3.0.2-pl"     # точная версия: хвост сигнатуры вместе с релизом (-pl, -rc1)
+#     provider: modstore.pro  # поставщик из packages.providers; по умолчанию modx.com
+# Gitify ищет пакет по сигнатуре name-version (pdotools-3.0.2-pl). Понизить версию
+# он не умеет: если стоит более новая, пакет пропускается.
+packages:
+  base:                    # обязательный минимум — одинаков для каждого нового сайта
+    - pdoTools
+    - FormIt
+    - MIGX
+  project: []               # сюда дописываются пакеты под конкретный проект,
+  # например: getResources, SimpleSearch, Collections
+  #   - { name: miniShop2, provider: modstore.pro }   # пакет из другого репозитория
+  # providers:              # дополнительные поставщики (modx.com есть всегда)
+  #   modstore.pro:
+  #     service_url: https://modstore.pro/extras/
+  #     username: ${MODSTORE_USERNAME}   # логин (email) в репозитории — из .env
+  #     api_key: ${MODSTORE_API_KEY}     # ключ — строка из .env, литералом не писать
+  # Шаг 20 записывает логин и ключ поставщику в базу MODX (создаёт или обновляет
+  # по имени), в .gitify и файлы ключ не попадает. Платные пакеты ставятся только
+  # на домен, на который куплена лицензия (ключ выдаётся для домена сайта).
+
+
+# ------------------------------------------------------------------------------
+# 3. Системные настройки (используется шагом 25-apply-settings.php)
+# ------------------------------------------------------------------------------
+# settings — значения СУЩЕСТВУЮЩИХ системных настроек MODX (ключ → значение).
+# Булевы true/false приводятся к "1"/"0". namespace/area настройки не меняются.
+# Неизвестный ключ — ошибка (скорее всего опечатка): шаг 25 соберёт все такие
+# ключи, выведет список и завершится с кодом ≠ 0, ничего не изменив.
+#
+# settings_new — создание НОВЫХ настроек (которых нет в MODX):
+#   ключ: {value: ..., namespace: core, area: site, xtype: textfield}
+# namespace должен существовать (core или namespace установленного пакета).
+# При повторном прогоне у существующей настройки обновляется только value.
+settings:
+  site_name: "Мой сайт"
+  # site_url в чистом MODX не системная настройка: если не задан ни здесь, ни в
+  # settings_new, он создаётся через settings_new из site.http_host и CADDY_HTTPS_PORT.
+  friendly_urls: true
+  use_alias_path: true
+  pdotools_fenom_parser: true
+  pdotools_fenom_modx: true
+  topmenu_show_descriptions: false
+  publish_default: true
+
+settings_new: {}
+# settings_new:
+#   site_url:
+#     value: https://${APP_DOMAIN}/
+#     namespace: core
+#     area: site
+#     xtype: textfield
+
+
+# ------------------------------------------------------------------------------
+# 4. Настройки по умолчанию для элементов (используется шагом 40-create-elements.php)
+# ------------------------------------------------------------------------------
+elements:
+  default_source: 1   # Источник файлов для статичных элементов. Должен быть файловым
+  # с ПУСТЫМ относительным basePath (= корень сайта) — это стандартный Filesystem, id 1.
+  # Шаг 40 проверяет это перед записью. static_file пишется как
+  # core/elements/<путь из static_file ниже> — путь от корня сайта, одинаковый на dev и prod.
+  # source 0 не используется: MODX 3 ищет относительный путь от текущей папки процесса
+  # (из менеджера файл не находится), а абсолютный путь ломается на другом сервере.
+
+
+# ------------------------------------------------------------------------------
+# 5. Дерево категорий (используется шагом 30-create-categories.php)
+# ------------------------------------------------------------------------------
+# Произвольная вложенность через children. Элемент можно задать строкой
+# (без детей) либо объектом с name + children.
+categories:
+  - name: Шаблоны
+    children:
+      - name: Главная
+      - name: Внутренние страницы
+  - name: TV
+    children:
+      - name: Общие
+      - name: SEO
+  - name: Чанки
+    children:
+      - name: Общие
+      - name: Блоки главной
+  - name: Сниппеты
+
+
+# ------------------------------------------------------------------------------
+# 6. Чанки, сниппеты, шаблоны (используется шагом 40-create-elements.php)
+# ------------------------------------------------------------------------------
+# У каждого элемента — выбор между:
+#   a) static_file: "путь/к/файлу"  → нативно статичный элемент MODX
+#      (MODX сам читает содержимое из файла при каждом рендере). Путь — от
+#      site/core/elements/: "chunks/header.tpl" → static_file core/elements/chunks/header.tpl,
+#      source = elements.default_source. Если у элемента указан свой source —
+#      static_file пишется как есть, относительно basePath этого источника.
+#      Если файла нет, MODX создаст его (пустым) при сохранении элемента.
+#   b) content: "..."                → обычное inline-содержимое
+#      (для Fenom-паттерна {include 'file:...'} используется именно этот вариант —
+#      это НЕ нативная статичность MODX, а фича Fenom-парсера pdoTools)
+#
+# category — опционально, путь вида "Чанки/Общие" должен существовать
+# (см. секцию categories выше). При опечатке — элемент не будет сохранён,
+# скрипт сообщит об ошибке.
+
+chunks:
+  - name: header
+    category: "Чанки/Общие"
+    static_file: "chunks/header.tpl"
+
+  - name: footer
+    category: "Чанки/Общие"
+    content: "<footer>[[$copyright]]</footer>"
+
+snippets:
+  - name: getNews
+    category: "Сниппеты"
+    static_file: "snippets/getNews.php"
+
+templates:
+  - name: home
+    category: "Шаблоны/Главная"
+    content: "{include 'file:templates/index/index.tpl'}"
+
+  - name: inner_page
+    category: "Шаблоны/Внутренние страницы"
+    content: "{include 'file:templates/index/inner.tpl'}"
+
+
+# ------------------------------------------------------------------------------
+# 7. TV — Template Variables (используется шагом 50-create-tvs.php)
+# ------------------------------------------------------------------------------
+# templates: список имён шаблонов (templatename), к которым у TV есть доступ.
+# Это ПОЛНАЯ синхронизация — при повторном запуске список связей полностью
+# заменяется на указанный (убрал шаблон из списка → доступ у него отзовётся).
+# Если ключ templates вообще не указан — существующие связи не трогаются.
+# Любые другие поля TV (default_text, elements, rank, display и т.д.)
+# пробрасываются как есть — список полей не ограничен заранее.
+tvs:
+  - name: seo_title
+    category: "TV/SEO"
+    caption: "SEO Title"
+    type: text
+    templates:
+      - home
+      - inner_page
+
+  - name: seo_description
+    category: "TV/SEO"
+    caption: "SEO Description"
+    type: textarea
+    templates:
+      - home
+      - inner_page
+
+  - name: hero_image
+    category: "TV/Общие"
+    caption: "Фоновое изображение"
+    type: image
+    templates:
+      - home
+
+
+# ------------------------------------------------------------------------------
+# 8. Дерево ресурсов / страниц сайта (используется шагом 60-create-resources.php)
+# ------------------------------------------------------------------------------
+# Вложенность неограничена через children. Идентификация ресурса для
+# идемпотентности — по тройке (context, parent, alias), НЕ по pagetitle
+# (заголовки могут повторяться в разных разделах, алиас внутри одного
+# родителя — обязан быть уникальным).
+#
+# template — обязателен для type: document (по умолчанию). Для weblink/symlink/
+# static — опционален.
+#
+# Любые поля modResource можно добавлять как есть: description, longtitle,
+# introtext, content, menutitle, richtext, menuindex, searchable, cacheable и т.д.
+#
+# ВАЖНО: ошибка в одном узле (например, опечатка в template) обрывает создание
+# ВСЕГО поддерева под ним — чтобы не получить дерево с "дырой" посередине.
+resources:
+  - pagetitle: "Главная"
+    alias: ""
+    template: home
+    published: true
+    isfolder: true
+
+  - pagetitle: "О компании"
+    alias: about
+    template: inner_page
+    published: true
+    isfolder: true
+    longtitle: "О нашей компании"
+    description: "Узнайте больше о компании и нашей команде"
+    introtext: "Мы занимаемся разработкой сайтов с 2015 года."
+    children:
+      - pagetitle: "История"
+        alias: history
+        template: inner_page
+        published: true
+        description: "История компании по годам"
+
+      - pagetitle: "Команда"
+        alias: team
+        template: inner_page
+        published: false   # черновик, пока не публикуем
+
+  - pagetitle: "Контакты"
+    alias: contacts
+    template: inner_page
+    published: true

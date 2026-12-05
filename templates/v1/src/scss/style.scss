@@ -1,0 +1,33 @@
+@import 'normalize';
+@import 'reset';
+@import 'mixin';
+@import 'vars';
+@import 'fonts';
+@import 'libs';
+@import 'global';
+
+// components
+
+@import 'components/header';
+@import 'components/modal';
+@import 'components/hero';
+@import 'components/category';
+@import 'components/pops';
+@import 'components/cta';
+@import 'components/edge';
+@import 'components/services';
+@import 'components/news';
+@import 'components/reviews';
+@import 'components/about';
+@import 'components/catalog';
+@import 'components/card';
+@import 'components/cart';
+@import 'components/company';
+@import 'components/goods';
+@import 'components/show-off';
+@import 'components/advantages';
+@import 'components/contact';
+@import 'components/example';
+@import 'components/service';
+@import 'components/order';
+@import 'components/footer';

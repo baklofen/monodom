@@ -1,0 +1,38 @@
+section.contact
+  .container
+    .promo
+      nav.promo__breadcrumbs.breadcrumbs
+        ul.breadcrumbs__list
+          li.breadcrumbs__unit
+            a.breadcrumbs__link(href="#") Главная
+          li.breadcrumbs__unit
+            a.breadcrumbs__link.is-active(href="#") Контакты
+      h1.promo__title Контакты
+    .contact__wrapper
+      .contact__content
+        .contact__info
+          address.contact__address Россия, г. Санкт-Петербург, Уманский переулок, дом 71
+          ul.contact__list
+            li.contact__unit.contact-unit
+              svg.contact-unit__icon
+                use(xlink:href="./img/sprite.svg#tel") 
+              .contact-unit__info
+                p.contact-unit__name Телефон
+                a.contact-unit__value(href="tel:+74951234567") +7 (495) 123-45-67
+            li.contact__unit.contact-unit
+              svg.contact-unit__icon
+                use(xlink:href="./img/sprite.svg#mail") 
+              .contact-unit__info
+                p.contact-unit__name Почта
+                a.contact-unit__value(href="mailto:manager@monodom.ru") manager@monodom.ru
+            li.contact__unit.contact-unit
+              svg.contact-unit__icon
+                use(xlink:href="./img/sprite.svg#time") 
+              .contact-unit__info
+                p.contact-unit__name Время работы
+                p.contact-unit__value  Пн-Пт / 09:00 - 18:00
+        .contact__cta
+          button.contact__btn Задать вопрос
+          a.contact__download(href="#", download) Скачать реквизиты
+      .contact__map-wrapper#map
+        

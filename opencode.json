@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "modx-lead",
+  "mcp": {
+    "timeout": {
+      "startup": 60000
+    },
+    "servers": {
+      "modx-dev": {
+        "type": "local",
+        "command": ["bash", "scripts/mcp-dev.sh"]
+      }
+    }
+  }
+}

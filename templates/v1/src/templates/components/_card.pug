@@ -1,0 +1,130 @@
+section.card
+  .container
+    .promo
+      nav.promo__breadcrumbs.breadcrumbs
+        ul.breadcrumbs__list
+          li.breadcrumbs__unit
+            a.breadcrumbs__link(href="#") Главная
+          li.breadcrumbs__unit
+            a.breadcrumbs__link(href="#") Каталог
+          li.breadcrumbs__unit
+            a.breadcrumbs__link(href="#") Мангалы
+          li.breadcrumbs__unit
+            a.breadcrumbs__link.is-active(href="#") Каркас 4 ступени с сеткой ПВЛ
+    .card__wrapper
+      .card__promo
+        .card__preview.card-preview__slider
+          .card-preview__slides
+            .card-preview__slide
+              img.card-preview__img(src="./img/card-1.jpg", alt="#")
+            .card-preview__slide
+              img.card-preview__img(src="./img/card-1.jpg", alt="#")
+            .card-preview__slide
+              img.card-preview__img(src="./img/card-1.jpg", alt="#")
+            .card-preview__slide
+              img.card-preview__img(src="./img/card-1.jpg", alt="#")
+            .card-preview__slide
+              img.card-preview__img(src="./img/card-1.jpg", alt="#")
+            .card-preview__slide
+              img.card-preview__img(src="./img/card-1.jpg", alt="#")
+        .card-preview__arrows
+          button.card-preview__arrow-btn.card-preview__arrow--prev
+            svg.card-preview__arrow-icon
+              use(xlink:href="./img/sprite.svg#top") 
+          button.card-preview__arrow-btn.card-preview__arrow--next
+            svg.card-preview__arrow-icon
+              use(xlink:href="./img/sprite.svg#bottom") 
+        .card__slider
+          .card__slides
+            .card__slide
+              img.card__slide-img(src="./img/card-1.jpg", alt="#") 
+            .card__slide
+              img.card__slide-img(src="./img/card-1.jpg", alt="#") 
+            .card__slide
+              img.card__slide-img(src="./img/card-1.jpg", alt="#") 
+            .card__slide
+              img.card__slide-img(src="./img/card-1.jpg", alt="#") 
+            .card__slide
+              img.card__slide-img(src="./img/card-1.jpg", alt="#") 
+            .card__slide
+              img.card__slide-img(src="./img/card-1.jpg", alt="#") 
+      .card__content
+        span.card__code Код товара: 1002609939
+        h2.card__title Каркас 4 ступени с сеткой ПВЛ
+        p.card__text Прочная и надежная металлическая конструкция лестницы с четырьмя ступенями, выполненными из просечно-вытяжного листа (ПВЛ) толщиной 4 мм
+        .card__info
+          p.card__price
+            span.card__price-value--default 16 800 ₽
+            span.card__price-value--old 17 200 ₽
+          .card__cta
+            .card__counter
+              .card__counter-btns 
+                button.card__counter-btn(data-js-counter-minus)
+                  svg.card__counter-icon
+                    use(xlink:href="./img/sprite.svg#minus") 
+                button.card__counter-btn(data-js-counter-plus)
+                  svg.card__counter-icon
+                    use(xlink:href="./img/sprite.svg#plus") 
+              input.card__counter-input(type="number", value="1", data-js-counter)
+            button.card__btn Добавить в корзину
+          .card__markets
+            p.card__markets-name Или купите на маркетплейсах
+            ul.card__markets-list
+              li.card__markets-unit
+                a.card__markets-link(href="#")
+                  svg.card__markets-icon
+                    use(xlink:href="./img/multi.svg#wb") 
+              li.card__markets-unit
+                a.card__markets-link(href="#")
+                  svg.card__markets-icon
+                    use(xlink:href="./img/multi.svg#ozon") 
+              li.card__markets-unit
+                a.card__markets-link(href="#")
+                  svg.card__markets-icon
+                    use(xlink:href="./img/multi.svg#ym") 
+    .card__tab
+      .card__tab-btns
+        button.card__tab-btn.is-active(data-js-card-tab-btn) Описание
+        button.card__tab-btn(data-js-card-tab-btn) Характеристики
+        button.card__tab-btn(data-js-card-tab-btn) Доставка
+      .card__tab-inner
+        .card__tab-item.is-active(data-js-card-tab-item)
+          .card__tab-content.card-descr
+            h3.card-descr__title Описание
+            p.card-descr__text Если вы ищете надёжный мангал для дачи, пикника или отдыха на природе — вы попали по адресу. В нашем каталоге представлены десятки моделей: от компактных складных мангалов до массивных стационарных конструкций из стали и чугуна. Все изделия отличаются долговечностью, продуманной конструкцией и удобством в использовании.
+            h4.card-descr__subtitle Почему выбирают нас:
+            ul.card-descr__list.card-descr__list--bullets
+              li.card-descr__list-item Собственное производство и контроль качества.
+              li.card-descr__list-item Выгодные цены без посредников.
+              li.card-descr__list-item Быстрая доставка по всей Беларуси / России / СНГ (укажи нужное).
+              li.card-descr__list-item Гарантия на всю продукцию.
+            p.card-descr__text Приготовление шашлыков, стейков и овощей на мангале — это не просто процесс, а настоящее удовольствие. Выберите подходящую модель, и наслаждайтесь вкусом блюд, приготовленных на живом огне!
+            p.card-descr__text Если вы хотите купить мангал для вкусных шашлыков и уютных вечеров на природе, в нашем каталоге вы найдёте всё необходимое. Мы предлагаем широкий выбор мангалов — от компактных складных моделей до прочных стационарных конструкций из стали и чугуна. Каждый мангал разработан с учётом удобства, долговечности и безопасности при использовании.
+            h4.card-descr__subtitle Преимущества наших мангалов
+            ol.card-descr__list
+              li.card-descr__list-item Долговечность и прочность. Мы используем только качественную сталь и надёжные крепления.
+              li.card-descr__list-item Удобство эксплуатации. Лёгкая сборка и разборка, комфортная высота, эргономичный дизайн.
+              li.card-descr__list-item Разнообразие моделей. С крышкой, решёткой, полкой, колёсиками — для любых условий и задач.
+              li.card-descr__list-item Выгодная цена. Мы предлагаем мангалы недорого — напрямую от производителя, без наценок посредников.
+              li.card-descr__list-item Быстрая доставка по всей Беларуси / России (указать нужное).
+        .card__tab-item(data-js-card-tab-item)
+          .card__tab-content.card-descr
+            h3.card-descr__title Характеристики
+            p.card-descr__text Если вы ищете надёжный мангал для дачи, пикника или отдыха на природе — вы попали по адресу. В нашем каталоге представлены десятки моделей: от компактных складных мангалов до массивных стационарных конструкций из стали и чугуна. Все изделия отличаются долговечностью, продуманной конструкцией и удобством в использовании.
+            ol.card-descr__list
+              li.card-descr__list-item Долговечность и прочность. Мы используем только качественную сталь и надёжные крепления.
+              li.card-descr__list-item Удобство эксплуатации. Лёгкая сборка и разборка, комфортная высота, эргономичный дизайн.
+              li.card-descr__list-item Разнообразие моделей. С крышкой, решёткой, полкой, колёсиками — для любых условий и задач.
+              li.card-descr__list-item Выгодная цена. Мы предлагаем мангалы недорого — напрямую от производителя, без наценок посредников.
+              li.card-descr__list-item Быстрая доставка по всей Беларуси / России (указать нужное).
+        .card__tab-item(data-js-card-tab-item)
+          .card__tab-content.card-descr
+            h3.card-descr__title Доставка
+            h4.card-descr__subtitle Почему выбирают нас:
+            ul.card-descr__list.card-descr__list--bullets
+              li.card-descr__list-item Собственное производство и контроль качества.
+              li.card-descr__list-item Выгодные цены без посредников.
+              li.card-descr__list-item Быстрая доставка по всей Беларуси / России / СНГ (укажи нужное).
+              li.card-descr__list-item Гарантия на всю продукцию.
+            p.card-descr__text Приготовление шашлыков, стейков и овощей на мангале — это не просто процесс, а настоящее удовольствие. Выберите подходящую модель, и наслаждайтесь вкусом блюд, приготовленных на живом огне!
+            p.card-descr__text Если вы хотите купить мангал для вкусных шашлыков и уютных веч

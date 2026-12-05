@@ -1,0 +1,19 @@
+section.section.cta
+  .container
+    .cta__holder.cta-bg-default
+      .cta__content
+        h2.cta__title Бесплатная консультация
+        p.cta__text Оставьте заявку, и наши специалисты свяжутся с вами в течение дня
+      form.cta__form
+        label.cta__field
+          input.cta__input(type="text", placeholder="Имя")
+        label.cta__field(data-phone)
+          input.cta__input(type="tel", placeholder="+7 (___) ___-__-__")
+        label.cta__agree.cta-agree
+          input.cta-agree__input(type="checkbox")
+          span.cta-agree__text Даю согласие на обработку данных
+        button.cta__btn
+          span.cta__btn-text Оставить заявку
+          svg.cta__btn-icon
+            use(xlink:href="./img/sprite.svg#more") 
+      

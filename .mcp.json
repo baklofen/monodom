@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "modx-dev": {
+      "command": "bash",
+      "args": ["scripts/mcp-dev.sh"]
+    }
+  }
+}

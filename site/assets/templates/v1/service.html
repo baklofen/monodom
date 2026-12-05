@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Сайт</title>
+	<link rel="stylesheet" href="css/style.min.css">
+	<script src="js/main.min.js" defer> </script>
+</head>
+
+<body>
+	<div class="modal">
+		<div class="modal__overlay">
+			<form class="modal__window modal-window" data-modal-target="modal">
+				<h2 class="modal-window__title">Оставить заявку</h2>
+				<label class="modal-window__field">
+					<input class="modal-window__input" type="text" placeholder="Имя">
+				</label>
+				<label class="modal-window__field" data-phone>
+					<input class="modal-window__input" type="tel" placeholder="+7 (___) ___-__-__">
+				</label>
+				<label class="modal-window__field">
+					<input class="modal-window__input" type="email" placeholder="Email">
+				</label>
+				<label class="modal-window__field modal-window__field-message">
+					<textarea class="modal-window__message" placeholder="Сообщение" rows="4"></textarea>
+				</label>
+				<label class="modal-window__agree">
+					<input class="modal-window__agree-input" type="checkbox">
+					<span class="modal-window__agree-text">Даю согласие на обработку данных</span>
+				</label>
+				<button class="modal-window__btn" type="submit">Оставить заявку</button>
+				<button class="modal-window__close-btn" type="button">
+					<svg class="modal-window__close-icon">
+						<use xlink:href="..//assets/templates/v1/img/sprite.svg#close"> </use>
+					</svg>
+				</button>
+			</form>
+		</div>
+	</div>
+	<div class="wrapper">
+		<header class="header">
+			<div class="container">
+				<div class="header__cta header-cta">
+					<a class="header-cta__link" href="tel:+74951234567">
+						<svg class="header-cta__icon">
+							<use xlink:href=".//assets/templates/v1/img/sprite.svg#outgoing"> </use>
+						</svg>
+						<span class="header-cta__text">+7 (495) 123-45-67</span>
+					</a>
+					<button class="header-cta__btn" data-modal-path="modal">
+						<svg class="header-cta__icon">
+							<use xlink:href=".//assets/templates/v1/img/sprite.svg#incoming"> </use>
+						</svg>
+						<span class="header-cta__text">Заказать звонок</span>
+					</button>
+				</div>
+				<div class="header__wrapper">
+					<a class="header__logo header-logo__link" href="#">
+						<svg class="header-logo__icon">
+							<use xlink:href=".//assets/templates/v1/img/multi.svg#logo"> </use>
+						</svg>
+					</a>
+					<a class="header__mobile-cart header-mobile-cart__link" href="cart.html" data-cart-count="76" aria-label="Корзина">
+						<svg class="header-mobile-cart__icon">
+							<use xlink:href=".//assets/templates/v1/img/sprite.svg#cart"></use>
+						</svg>
+					</a>
+					<button class="header__burger-btn header-burger__btn" data-js-burger-btn>
+						<span class="header-burger__line"> </span>
+						<span class="header-burger__line"> </span>
+						<span class="header-burger__line"> </span>
+					</button>
+					<div class="header__menu header-menu" data-js-menu>
+						<div class="header-menu__wrapper">
+							<nav class="header-menu__nav">
+								<ul class="header-menu__list">
+									<li class="header-menu__unit" data-js-dropdown>
+										<div class="header-menu__action" data-js-submenu-action>
+											<button class="header-menu__arrow-btn" data-js-submenu-arrow-btn>
+												<svg class="header-menu__arrow-icon">
+													<use xlink:href=".//assets/templates/v1/img/sprite.svg#down"> </use>
+												</svg>
+											</button>
+											<a class="header-menu__link" href="#">Каталог</a>
+										</div>
+										<div class="header-menu__submenu header-submenu" data-js-submenu>
+											<div class="header-submenu__wrapper">
+												<button class="header-submenu__close-btn">
+													<svg class="header-submenu__close-icon">
+														<use xlink:href=".//assets/templates/v1/img/sprite.svg#close"> </use>
+													</svg>
+												</button>
+												<button class="header-submenu__back-btn" data-js-submenu-back-btn>
+													<svg class="header-submenu__back-icon">
+														<use xlink:href=".//assets/templates/v1/img/sprite.svg#back"> </use>
+													</svg>
+													<span class="header-submenu__back-name">Каталог</span>
+												</button>
+												<ul class="header-submenu__list">
+													<li class="header-submenu__unit">
+														<a class="header-submenu__link" href="#">Мебель лофт</a>
+													</li>
+													<li class="header-submenu__unit">
+														<a class="header-submenu__link" href="#">Мангалы</a>
+													</li>
+													<li class="header-submenu__unit">
+														<a class="header-submenu__link" href="#">Поленницы</a>
+													</li>
+													<li class="header-submenu__unit">
+														<a class="header-submenu__link" href="#">Для крыльца</a>
+													</li>
+													<li class="header-submenu__unit">
+														<a class="header-submenu__link" href="#">Скамейки</a>
+													</li>
+													<li class="header-submenu__unit">
+														<a class="header-submenu__link" href="#">Ворота и калитки</a>
+													</li>
+												</ul>
+											</div>
+										</div>
+									</li>
+									<li class="header-menu__unit">
+										<a class="header-menu__link" href="#">Услуги</a>
+									</li>
+									<li class="header-menu__unit">
+										<a class="header-menu__link" href="#">Наши работы</a>
+									</li>
+									<li class="header-menu__unit">
+										<a class="header-menu__link" href="#">О нас</a>
+									</li>
+									<li class="header-menu__unit">
+										<a class="header-menu__link" href="#">Контакты</a>
+									</li>
+									<li class="header-menu__unit">
+										<a class="header-menu__link header-cart__link" href="cart.html" data-cart-count="76">
+											<svg class="header-cart__icon">
+												<use xlink:href=".//assets/templates/v1/img/sprite.svg#cart"> </use>
+											</svg>
+											<span class="header-cart__text">Корзина</span>
+										</a>
+									</li>
+								</ul>
+							</nav>
+						</div>
+					</div>
+					<button class="header__phone header-phone__link" type="button" data-modal-path="modal">
+						<span class="header-phone__text">+7 (495) 123-45-67</span>
+						<svg class="header-phone__icon">
+							<use xlink:href=".//assets/templates/v1/img/sprite.svg#phone"> </use>
+						</svg>
+					</button>
+				</div>
+			</div>
+		</header>
+		<main class="main">
+			<section class="service">
+				<div class="container">
+					<div class="promo">
+						<nav class="promo__breadcrumbs breadcrumbs">
+							<ul class="breadcrumbs__list">
+								<li class="breadcrumbs__unit">
+									<a class="breadcrumbs__link" href="#">Главная</a>
+								</li>
+								<li class="breadcrumbs__unit">
+									<a class="breadcrumbs__link" href="#">Услуги</a>
+								</li>
+								<li class="breadcrumbs__unit">
+									<a class="breadcrumbs__link" href="#">Монтаж заборов «под ключ»</a>
+								</li>
+								<li class="breadcrumbs__unit">
+									<a class="breadcrumbs__link is-active" href="#">Мангалы</a>
+								</li>
+							</ul>
+						</nav>
+					</div>
+					<div class="service__wrapper">
+						<div class="service__inner">
+							<div class="service__item">
+								<h1 class="service__title">Монтаж заборов «под ключ»</h1>
+								<img class="service__img" src=".//assets/templates/v1/img/service-img.jpg" alt="#">
+								<button class="service__btn">Оставить заявку</button>
+								<p class="service__text">Если вы ищете надёжный мангал для дачи, пикника или отдыха на природе — вы попали по адресу. В нашем каталоге представлены десятки моделей: от компактных складных мангалов до массивных стационарных конструкций из стали и чугуна. Все изделия отличаются долговечностью, продуманной конструкцией и удобством в использовании.</p>
+							</div>
+							<div class="service__item">
+								<ul class="service__list">
+									<li class="service__unit service-unit">
+										<svg class="service-unit__icon">
+											<use xlink:href=".//assets/templates/v1/img/sprite.svg#shieldReverse"> </use>
+										</svg>
+										<p class="service-unit__text">Гарантия до 5 лет</p>
+									</li>
+									<li class="service__unit service-unit">
+										<svg class="service-unit__icon">
+											<use xlink:href=".//assets/templates/v1/img/sprite.svg#sale"> </use>
+										</svg>
+										<p class="service-unit__text">Скидки до 50%</p>
+									</li>
+									<li class="service__unit service-unit">
+										<svg class="service-unit__icon">
+											<use xlink:href=".//assets/templates/v1/img/sprite.svg#smile"> </use>
+										</svg>
+										<p class="service-unit__text">Качество</p>
+									</li>
+								</ul>
+							</div>
+							<div class="service__item service__content">
+								<div class="service__roll service-roll">
+									<p class="service-roll__name">Почему выбирают нас:</p>
+									<ul class="service-roll__list service-roll__list--disc">
+										<li class="service-roll__unit">Собственное производство и контроль качества.</li>
+										<li class="service-roll__unit">Выгодные цены без посредников.</li>
+										<li class="service-roll__unit">Быстрая доставка по всей Беларуси / России / СНГ (укажи нужное).</li>
+										<li class="service-roll__unit">Гарантия на всю продукцию.</li>
+									</ul>
+								</div>
+								<div class="service__paragraphs">
+									<p class="service__paragraph">Приготовление шашлыков, стейков и овощей на мангале — это не просто процесс, а настоящее удовольствие. Выберите подходящую модель, и наслаждайтесь вкусом блюд, приготовленных на живом огне!</p>
+									<p class="service__paragraph">Если вы хотите купить мангал для вкусных шашлыков и уютных вечеров на природе, в нашем каталоге вы найдёте всё необходимое. Мы предлагаем широкий выбор мангалов — от компактных складных моделей до прочных стационарных конструкций из стали и чугуна. Каждый мангал разработан с учётом удобства, долговечности и безопасности при использовании.</p>
+								</div>
+								<div class="service__roll service-roll">
+									<p class="service-roll__name">Преимущества наших мангалов</p>
+									<ol class="service-roll__list service-roll__list--num">
+										<li class="service-roll__unit">Долговечность и прочность. Мы используем только качественную сталь и надёжные крепления.</li>
+										<li class="service-roll__unit">Удобство эксплуатации. Лёгкая сборка и разборка, комфортная высота, эргономичный дизайн.</li>
+										<li class="service-roll__unit">Разнообразие моделей. С крышкой, решёткой, полкой, колёсиками — для любых условий и задач.</li>
+										<li class="service-roll__unit">Выгодная цена. Мы предлагаем мангалы недорого — напрямую от производителя, без наценок посредников.</li>
+										<li class="service-roll__unit">Быстрая доставка по всей Беларуси / России (указать нужное).</li>
+									</ol>
+								</div>
+							</div>
+						</div>
+						<div class="service__cta service-cta">
+							<p class="service-cta__title">Оставить заявку</p>
+							<label class="service-cta__field">
+								<input class="service-cta__input" type="text" placeholder="Имя">
+							</label>
+							<label class="service-cta__field" data-phone>
+								<input class="service-cta__input" type="tel" placeholder="+7 (___) ___-__-__">
+							</label>
+							<label class="service-cta__agree">
+								<input class="service-cta__agree-input" type="checkbox">
+								<span class="service-cta__agree-text">Даю согласие на обработку данных</span>
+							</label>
+							<button class="service-cta__btn">
+								<span class="service-cta__btn-text">Заказать услугу</span>
+								<svg class="service-cta__btn-icon">
+									<use xlink:href=".//assets/templates/v1/img/sprite.svg#more"> </use>
+								</svg>
+							</button>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="section cta">
+				<div class="container">
+					<div class="cta__holder cta-bg-default">
+						<div class="cta__content">
+							<h2 class="cta__title">Бесплатная консультация</h2>
+							<p class="cta__text">Оставьте заявку, и наши специалисты свяжутся с вами в течение дня</p>
+						</div>
+						<form class="cta__form">
+							<label class="cta__field">
+								<input class="cta__input" type="text" placeholder="Имя">
+							</label>
+							<label class="cta__field" data-phone>
+								<input class="cta__input" type="tel" placeholder="+7 (___) ___-__-__">
+							</label>
+							<label class="cta__agree cta-agree">
+								<input class="cta-agree__input" type="checkbox">
+								<span class="cta-agree__text">Даю согласие на обработку данных</span>
+							</label>
+							<button class="cta__btn">
+								<span class="cta__btn-text">Оставить заявку</span>
+								<svg class="cta__btn-icon">
+									<use xlink:href=".//assets/templates/v1/img/sprite.svg#more"> </use>
+								</svg>
+							</button>
+						</form>
+					</div>
+				</div>
+			</section>
+		</main>
+		<footer class="footer">
+			<div class="container">
+				<div class="footer__wrapper">
+					<div class="footer__promo">
+						<a class="footer__logo footer-logo__link" href="#">
+							<svg class="footer-logo__icon">
+								<use xlink:href=".//assets/templates/v1/img/multi.svg#logo"> </use>
+							</svg>
+						</a>
+						<address class="footer__address">Санкт-Петербург, ул. Промышленная, 12</address>
+					</div>
+					<div class="footer__inner">
+						<nav class="footer__menu footer-menu__nav">
+							<div class="footer__item footer-item">
+								<a class="footer-item__name" href="#">Каталог</a>
+								<ul class="footer-menu__list">
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Мебельный лофт</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Мангалы</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Поленницы</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Для крыльца</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Скамейки</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Ворота и калитки</a>
+									</li>
+								</ul>
+							</div>
+							<div class="footer__item footer-item">
+								<p class="footer-item__name">О компании</p>
+								<ul class="footer-menu__list">
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Каталог</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Услуги</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Цены</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Наши работы</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">О нас</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Контакты</a>
+									</li>
+								</ul>
+							</div>
+						</nav>
+						<div class="footer__item footer-item">
+							<p class="footer-item__name">Контакты</p>
+							<div class="footer__contacts">
+								<a class="footer__contact-link" href="tel:+74951234567">+7 (495) 123-45-67</a>
+								<a class="footer__contact-link" href="mailto:info@monodom.ru">info@monodom.ru</a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="footer__info">
+					<p class="footer__copyright">© 2025 «Монодом - дом с душой»</p>
+					<a class="footer__author" href="#" rel="author">Разработка сайта - Pasternak.DEV </a>
+				</div>
+			</div>
+		</footer>
+	</div>
+</body>
+
+</html>

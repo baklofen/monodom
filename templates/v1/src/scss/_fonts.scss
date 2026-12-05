@@ -1,0 +1,14 @@
+@mixin font($family, $weight, $style, $name) {
+  @font-face {
+    font-family: '#{$family}';
+    font-weight: #{$weight};
+    font-style: #{$style};
+    font-display: swap;
+    src: url('../fonts/#{$name}.woff') format('woff'), url('../fonts/#{$name}.woff2') format('woff2');
+  }
+}
+
+@include font('Manrope', '400', 'normal', 'Manrope-Regular');
+@include font('Manrope', '500', 'normal', 'Manrope-Medium');
+@include font('Manrope', '600', 'normal', 'Manrope-SemiBold');
+@include font('Manrope', '700', 'normal', 'Manrope-Bold');

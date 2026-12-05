@@ -1,0 +1,425 @@
+.pops {
+  overflow: hidden;
+  
+  &__head {
+    @include landscape {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 28px;
+    }
+  }
+
+  &__tabs {
+    display: flex;
+    gap: 12px;
+
+    @include landscape {
+      gap: 6px;
+    }
+
+    @include phone {
+      overflow-y: auto;
+
+      width: calc(100% + 30px);
+      margin: 0 -15px;
+      padding: 0 15px;
+
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  }
+  &__tab-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+
+    height: 48px;
+    padding: 12px 24px;
+
+    transition: background-color 0.3s;
+
+    color: inherit;
+    border: none;
+    border-radius: 24px;
+    background-color: var(--gray-200);
+
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+
+    @include hover {
+      &:hover {
+        background-color: var(--yellow-400);
+      }
+    }
+
+    @include hovernone {
+      &:active {
+        background-color: var(--yellow-400);
+      }
+    }
+
+    &.is-active {
+      pointer-events: none;
+
+      background-color: var(--yellow-500);
+    }
+
+    @include landscape {
+      height: 40px;
+
+      padding: 10px 20px;
+
+      border-radius: 20px;
+
+      font-size: 14px;
+    }
+  }
+  &__slider {
+    &:not(.is-active) {
+      display: none;
+    }
+  }
+  &__slides {
+    display: flex;
+
+    width: 100%;
+    height: 100%;
+  }
+  &__slide {
+    flex-shrink: 0;
+  }
+  &__arrows {
+    display: none;
+    
+    @include landscape {
+      display: inline-flex;
+      gap: 6px;
+
+      margin: 28px 0 0;
+    }
+  }
+  &__arrow-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    transition: color 0.3s;
+
+    color: inherit;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--white);
+
+    @include hover {
+      &:hover {
+        color: var(--yellow-500);
+      }
+    }
+
+    @include hovernone {
+      &:active {
+        color: var(--yellow-500);
+      }
+    }
+  }
+
+  &__arrow--disabled {
+    pointer-events: none;
+
+    color: var(--gray-200);
+  }
+  &__arrow-icon {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+  }
+}
+.product {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+
+  padding: 24px;
+
+  border-radius: 12px;
+  background-color: var(--white);
+
+  @include landscape {
+    padding: 12px;
+  }
+  &__link {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+  }
+
+  &__box {
+    position: relative;
+
+    width: calc(100% + 48px);
+
+    margin: -24px -24px 24px;
+
+    @include landscape {
+      display: contents;
+    }
+  }
+  &__promo {
+    border-bottom: 1px solid var(--border);
+
+    @include landscape {
+      position: relative;
+
+      margin: -12px -12px 12px;
+    }
+  }
+  &__img {
+  }
+  &__tags {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+
+    display: flex;
+    flex-wrap: wrap;
+
+    width: calc(100% - 24px - 44px);
+    gap: 4px;
+
+    @include landscape {
+      width: calc(100% - 24px);
+    }
+  }
+  &__tag {
+    padding: 6px 8px;
+
+    letter-spacing: -0.01em;
+
+    border-radius: 4px;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 0.9;
+
+    &--new {
+      background-color: var(--yellow-500);
+    }
+    &--sale {
+      color: var(--white);
+      background-color: var(--green);
+    }
+    &--recommend {
+      color: var(--white);
+      background-color: var(--blue);
+    }
+
+    @include landscape {
+      font-size: 11px;
+    }
+  }
+  &__markets {
+    z-index: 1;
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+
+    display: inline-flex;
+    flex-direction: column;
+
+    padding: 8px 6px;
+
+    transition: opacity 0.3s;
+
+    opacity: 0;
+
+    border-radius: 12px;
+    background-color: var(--black);
+    gap: 8px;
+
+    @include landscape {
+      position: static;
+
+      flex-direction: row;
+
+      order: 1;
+
+      width: 100%;
+      margin: auto 0 6px;
+      padding: 5px 0;
+
+      opacity: 1;
+
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: none;
+      gap: 0;
+    }
+  }
+  @include hover {
+    &:hover &__markets {
+      opacity: 1;
+    }
+    &:hover &__btn {
+      border-color: var(--yellow-500);
+      background-color: var(--yellow-500);
+    }
+    &:hover &__btn:hover {
+      border-color: var(--yellow-400);
+        background-color: var(--yellow-400);
+    }
+  }
+  &__market {
+    @include landscape {
+      padding: 0 5px;
+
+      &:nth-child(2) {
+        position: relative;
+
+        flex-grow: 1;
+
+        &::before,
+        &::after {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+
+          width: 1px;
+          height: 100%;
+
+          content: '';
+
+          background-color: var(--border);
+        }
+
+        &::before {
+          left: calc((100% - 32px - 11px) / 4);
+        }
+
+        &::after {
+          right: calc((100% - 32px - 11px) / 4);
+        }
+      }
+    }
+  }
+  &__market-link {
+    display: block;
+
+    width: fit-content;
+
+    margin: 0 auto;
+  }
+  &__market-icon {
+    width: 32px;
+    height: 32px;
+
+    @include landscape {
+      width: 26px;
+      height: 26px;
+    }
+  }
+  &__info {
+  }
+  &__price {
+    display: block;
+
+    margin: 0 0 12px;
+
+    letter-spacing: -0.01em;
+
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+
+    @include landscape {
+      margin: 0 0 8px;
+
+      font-size: 16px;
+    }
+  }
+  &__name {
+    margin: 0 0 24px;
+
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    @include desktop {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    @include landscape {
+      margin: 0 0 32px;
+    }
+  }
+  &__btn {
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content;
+
+    height: 40px;
+    margin: auto 0 0;
+
+    padding: 6px 20px;
+
+    transition: background-color 0.3s, border-color 0.3s;
+
+    color: inherit;
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    gap: 16px;
+
+    @include hovernone {
+
+      &:active {
+        border-color: var(--yellow-400);
+        background-color: var(--yellow-400);
+      }
+    }
+
+    @include landscape {
+      order: 1;
+
+      width: 100%;
+      margin: 0;
+
+      border: none;
+      background-color: var(--yellow-500);
+      gap: 10px;
+    }
+  }
+  
+  &__btn-text {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    @include landscape {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  }
+  &__btn-icon {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+
+    @include landscape {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}

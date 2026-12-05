@@ -1,0 +1,217 @@
+.footer {
+  padding: 80px 0 20px;
+
+  border-top: 1px solid rgba(23, 23, 23, 0.1);
+
+  &__wrapper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px 20px;
+
+    margin: 0 0 120px;
+
+    @include landscape {
+      grid-template-columns: repeat(3, 1fr);
+
+      margin: 0 0 40px;
+    }
+
+    @include phone {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  &__promo {
+    @include landscape {
+      grid-column: span 3;
+    }
+
+    @include phone {
+      grid-column: span 2;
+    }
+  }
+  &__logo {
+    margin: 0 0 40px;
+
+    @include landscape {
+      margin: 0 0 12px;
+    }
+  }
+  &__address {
+    max-width: 180px;
+
+    opacity: 0.6;
+
+    font-size: 16px;
+    line-height: 1.5;
+
+    @include landscape {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  }
+  &__inner {
+    grid-column: span 3;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px 20px;
+
+    @include phone {
+      grid-column: span 2;
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  &__menu {
+    grid-column: span 2;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  &__item {
+  }
+  &__contacts {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+
+    @include landscape {
+      gap: 8px;
+    }
+  }
+  &__contact-link {
+    transition: color 0.3s;
+
+    font-size: 16px;
+    line-height: 1.5;
+
+    @include hover {
+      &:hover {
+        color: var(--yellow-500);
+      }
+    }
+
+    @include hovernone {
+      &:active {
+        color: var(--yellow-500);
+      }
+    }
+    
+
+    @include landscape {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  }
+  &__info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    color: #6a7282;
+
+    font-size: 16px;
+    line-height: 1.5;
+
+    @include landscape {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    @include phone {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+  &__copyright {
+  }
+  &__author {
+    transition: color 0.3s;
+
+    @include hover {
+      &:hover {
+        color: var(--yellow-500);
+      }
+    }
+
+    @include hovernone {
+      &:active {
+        color: var(--yellow-500);
+      }
+    }
+  }
+
+  @include landscape {
+    padding: 40px 0 20px;
+  }
+}
+.footer-logo {
+  &__link {
+    display: block;
+  }
+  &__icon {
+    width: 186px;
+    height: 48px;
+
+    @include landscape {
+      width: 171px;
+      height: 46px;
+    }
+  }
+}
+.footer-menu {
+  &__nav {
+  }
+  &__list {
+  }
+  &__unit {
+    & + & {
+      margin: 12px 0 0;
+
+      @include landscape {
+        margin: 8px 0 0;
+      }
+    }
+  }
+  &__link {
+    transition: color 0.3s;
+
+    font-size: 16px;
+    line-height: 1.5;
+
+    @include hover {
+      &:hover {
+        color: var(--yellow-500);
+      }
+    }
+
+    @include hovernone {
+      &:active {
+        color: var(--yellow-500);
+      }
+    }
+
+    @include landscape {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  }
+}
+.footer-item {
+  &__name {
+    margin: 0 0 20px;
+
+    letter-spacing: -0.01em;
+
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    @include landscape {
+      margin: 0 0 12px;
+    }
+  }
+}

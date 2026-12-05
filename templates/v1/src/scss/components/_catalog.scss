@@ -1,0 +1,753 @@
+.catalog {
+  &__wrapper {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+
+    @include notebook {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @include landscape {
+      display: contents;
+    }
+  }
+  &__filter {
+    padding: 0 24px 0 0;
+
+    @include landscape {
+      position: fixed;
+      z-index: 100;
+
+      overflow-y: auto;
+
+      width: 100%;
+      padding: 0;
+
+      transition: 0.3s;
+      pointer-events: none;
+
+      opacity: 0;
+
+      background-color: var(--gray-100);
+      inset: 0;
+
+      &.is-active {
+        pointer-events: all;
+
+        opacity: 1;
+      }
+    }
+  }
+  &__inner {
+    grid-column: 2/-1;
+
+    display: grid;
+
+    @include landscape {
+      grid-column: 1/-1;
+    }
+  }
+  &__products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+
+    margin: 0 0 60px;
+
+    @include notebook {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include landscape {
+      margin: 0 0 24px;
+      gap: 12px;
+    }
+
+    @include portrait {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  &__pagination {
+  }
+  &__controls {
+    display: flex;
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin: 0 0 40px;
+    gap: 24px;
+
+    @include landscape {
+      flex-wrap: wrap;
+
+      margin: 0 0 24px;
+    }
+  }
+  &__count {
+    font-size: 16px;
+    line-height: 1.6;
+
+    @include landscape {
+      flex-grow: 1;
+
+      width: 100%;
+
+      padding: 0 0 12px;
+
+      border-bottom: 1px solid var(--border);
+
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  }
+  &__btns {
+    display: contents;
+
+    @include landscape {
+      display: flex;
+      align-items: center;
+
+      justify-content: space-between;
+
+      width: 100%;
+      gap: 12px;
+    }
+  }
+  &__btn {
+    align-items: center;
+
+    padding: 0;
+
+    color: inherit;
+    border: none;
+    border-radius: 0;
+    background: none;
+    gap: 10px;
+
+    @include landscape {
+      gap: 6px;
+    }
+  }
+  &__filter-btn {
+    display: none;
+
+    @include landscape {
+      display: inline-flex;
+    }
+  }
+  &__btn-icon {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+
+    @include landscape {
+      width: 16px;
+      height: 16px;
+    }
+  }
+  &__btn-text {
+    font-size: 16px;
+    line-height: 1.5;
+
+    @include landscape {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  }
+  &__sort-btn {
+    display: inline-flex;
+  }
+}
+.filter {
+  &__close-btn {
+    display: none;
+
+    @include landscape {
+      position: absolute;
+      top: 20px;
+      right: var(--container-padding-x);
+
+      display: inline-block;
+
+      padding: 0;
+
+      border: none;
+      border-radius: 0;
+      background: none;
+    }
+  }
+  &__close-icon {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+  &__wrapper {
+    @include landscape {
+      position: relative;
+
+      width: 100%;
+      max-width: var(--container-width);
+      margin: 0 auto;
+      padding: 40px var(--container-padding-x);
+    }
+  }
+  &__title {
+    margin: 0 0 12px;
+
+    letter-spacing: -0.01em;
+
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  &__inner {
+  }
+  &__item {
+    padding: 32px 0;
+
+    border-bottom: 1px solid var(--border);
+  }
+  &__item-btn {
+    position: relative;
+
+    width: 100%;
+    padding: 0 32px 0 0;
+
+    transition: color 0.3s;
+
+    text-align: left;
+
+    letter-spacing: -0.01em;
+
+    color: inherit;
+
+    border: none;
+    border-radius: 0;
+    background: none;
+
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    &::before,
+    &::after {
+      position: absolute;
+      top: 50%;
+      right: 0;
+
+      width: 12px;
+      height: 2px;
+      margin: 0 4px;
+
+      content: '';
+      
+      border-radius: 50%;
+      
+      background-color: currentColor;
+    }
+    &::before {
+      transform: translate(0, -50%);
+    }
+    &::after {
+      transition: transform 0.3s;
+      transform: translate(0, -50%) rotate(90deg) scaleX(0);
+    }
+    
+    &.is-hide::after {
+      transform: translate(0, -50%) rotate(90deg) scaleX(1);
+    }
+
+    @include hover {
+      &:hover {
+        color: var(--yellow-500);
+      }
+    }
+
+    @include hovernone {
+      &:active {
+        color: var(--yellow-500);
+      }
+    }
+  }
+  &__item-content {
+    overflow-y: hidden;
+
+    &.is-hide {
+      max-height: 0;
+    }
+  }
+  &__item-box {
+    padding: 16px 0 0;
+  }
+  &__radio-wrapper {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  &__radio-field {
+  }
+  &__radio-input {
+    position: absolute;
+
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+
+    width: 1px;
+    height: 1px;
+
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+  &__radio-text {
+    cursor: pointer;
+    transition: color 0.3s;
+
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  &__radio-input:checked + &__radio-text {
+    color: var(--yellow-500);
+  }
+
+  @include hover {
+    &__radio-input:hover + &__radio-text {
+      color: var(--yellow-400);
+    }
+  }
+
+  @include hovernone {
+    &__radio-input:active + &__radio-text {
+      color: var(--yellow-400);
+    }
+  }
+  &__range-wrapper {
+  }
+  &__range-fields {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  &__range-field {
+    flex-grow: 1;
+
+    height: 38px;
+  }
+  &__range-input {
+    width: 100%;
+    height: 100%;
+    padding: 8px 16px;
+
+    transition: outline-color 0.3s;
+
+    color: inherit;
+
+    border: none;
+    border-radius: 6px;
+
+    outline: 1px solid transparent;
+    outline-offset: -2px;
+
+    font-size: 14px;
+
+    font-weight: 500;
+    line-height: 1;
+
+    &:focus-visible {
+      outline-color: var(--yellow-500);
+    }
+
+    &[type=number]::-webkit-inner-spin-button,
+ 
+    &[type=number]::-webkit-outer-spin-button {
+      margin: 0;
+      -webkit-appearance: none;
+    }
+    &[type=number] {
+      -moz-appearance: textfield;
+    }
+  }
+  &__range-separator {
+    color: var(--gray-500);
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  &__range-box {
+    margin: 8px 0 4px;
+    padding: 7px 0;
+  }
+
+  &__range-slider {
+    padding: 0 9px;
+  }
+  &__checkbox-wrapper {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  &__range-values {
+    display: flex;
+    justify-content: space-between;
+
+    color: var(--gray-500);
+
+    font-size: 10px;
+    line-height: 1;
+    gap: 10px;
+  }
+  &__ckeckbox-field {
+  }
+  &__checkbox-input {
+    position: absolute;
+
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+
+    width: 1px;
+    height: 1px;
+
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+  &__checkbox-text {
+    position: relative;
+
+    padding: 0 0 0 26px;
+
+    cursor: pointer;
+
+    transition: color 0.3s;
+
+    font-size: 16px;
+    line-height: 1.5;
+
+    &::before {
+      position: absolute;
+      top: 4px;
+      left: 0;
+
+      width: 16px;
+      height: 16px;
+
+      content: '';
+
+      transition: background-size 0.3s, background-color 0.3s;
+
+      border-radius: 4px;
+      background-color: var(--white);
+      background-image: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTYuOTk5ODUgOS41ODU0NUwxMS41OTYxIDQuOTg5MjZMMTIuMzAzMiA1LjY5NjM2TDYuOTk5ODUgMTAuOTk5NkwzLjgxNzg3IDcuODE3N0w0LjUyNDk4IDcuMTEwNkw2Ljk5OTg1IDkuNTg1NDVaIiBmaWxsPSIjMTcxNzE3Ii8+Cjwvc3ZnPgo=);
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: 0 0;
+    }
+  }
+  &__checkbox-input:checked + &__checkbox-text::before {
+    background-color: var(--yellow-500);
+    background-size: 100% 100%;
+  }
+
+  @include hover {
+    &__checkbox-input:hover + &__checkbox-text {
+      color: var(--yellow-500);
+    }
+  }
+
+  @include hovernone {
+    &__checkbox-input:active + &__checkbox-text {
+      color: var(--yellow-500);
+    }
+  }
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 48px;
+    margin: 32px 0 0;
+    padding: 8px 24px;
+
+    transition: background-color 0.3s, color 0.3s;
+
+    color: var(--white);
+
+    border: none;
+
+    border-radius: 6px;
+    background-color: var(--black);
+
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+
+    @include hover {
+      &:hover {
+        color: var(--black);
+        background-color: var(--gray-200);
+      }
+    }
+
+    @include hovernone {
+      &:active {
+        color: var(--black);
+        background-color: var(--gray-200);
+      }
+    }
+
+    @include landscape {
+      width: 100%;
+      height: 44px;
+
+      font-size: 14px;
+    }
+  }
+}
+.catalog-pagination {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 48px;
+
+  @include landscape {
+    gap: 32px;
+  }
+  &__more-btn {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+
+    width: fit-content;
+
+    padding: 0;
+
+    transition: color 0.3s;
+
+    color: var(--gray-500);
+    border: none;
+    border-radius: 0;
+    background: none;
+    gap: 8px;
+
+    @include hover {
+      &:hover {
+        color: var(--yellow-500);
+      }
+    }
+
+    @include hovernone {
+      &:active {
+        color: var(--yellow-500);
+      }
+    }
+  }
+  &__more-icon {
+    width: 32px;
+    height: 32px;
+    fill: currentColor;
+
+    @include landscape {
+      width: 28px;
+      height: 28px;
+    }
+  }
+  &__more-text {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    @include landscape {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  }
+  &__controls {
+    display: inline-flex;
+    gap: 8px;
+
+    @include landscape {
+      gap: 6px;
+    }
+  }
+  &__arrow-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 124px;
+    height: 48px;
+    padding: 8px;
+
+    transition: color 0.3s;
+
+    color: inherit;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: none;
+    gap: 12px;
+
+    @include hover {
+      &:hover {
+        color: var(--yellow-500);
+      }
+    }
+
+    @include hovernone {
+      &:active {
+        color: var(--yellow-500);
+      }
+    }
+
+    @include landscape {
+      width: 40px;
+      height: 40px;
+    }
+  }
+  &__arrow-btn--prev {
+  }
+  &__arrow-btn--next {
+  }
+  &__arrow-icon {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+  &__arrow-text {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    @include landscape {
+      display: none;
+    }
+  }
+  &__bullets {
+    display: inline-flex;
+    gap: 8px;
+
+    @include landscape {
+      gap: 6px;
+    }
+  }
+  &__bullet-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+    padding: 8px;
+
+    transition: color 0.3s, border-color 0.3s;
+
+    color: inherit;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: none;
+
+    font-size: 16px;
+
+    font-weight: 500;
+    line-height: 1.5;
+
+    &.is-active {
+      pointer-events: none;
+      background-color: var(--yellow-500);
+      border-color: var(--yellow-500);
+    }
+
+    @include hover {
+      &:hover {
+        color: var(--yellow-500);
+      }
+    }
+
+    @include hovernone {
+      &:active {
+        color: var(--yellow-500);
+      }
+    }
+
+    @include landscape {
+      width: 40px;
+      height: 40px;
+
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  }
+  &__ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+    padding: 8px;
+
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    @include landscape {
+      width: 40px;
+      height: 40px;
+
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  }
+}
+
+.catalog-descr {
+  margin: 60px 0 0;
+  padding: 120px 0 60px;
+
+  border-top: 1px solid var(--border);
+  &__wrapper {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+
+    @include notebook {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @include landscape {
+      display: contents;
+    }
+  }
+  &__inner {
+    grid-column: 2/-1;
+
+    @include landscape {
+      grid-column: auto;
+    }
+  }
+
+  @include landscape {
+    margin: 30px 0 0;
+    padding: 60px 0 30px;
+  }
+}
+
+.catalog-descr__title {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.1;
+
+  @include landscape {
+    letter-spacing: -0.03em;
+
+    font-size: 24px;
+    line-height: 1.2;
+  }
+}

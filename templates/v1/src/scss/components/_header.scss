@@ -1,0 +1,745 @@
+.header {
+  position: relative;
+  z-index: 10;
+
+  padding: 24px 0;
+
+  &__cta {
+    display: none;
+
+    @include landscape {
+      display: flex;
+
+      margin: 0 0 12px;
+    }
+
+    @include phone {
+      width: calc(100% + 30px);
+      margin: 0 -15px 12px;
+    }
+  }
+  &__wrapper {
+    display: flex;
+    align-items: center;
+
+    padding: 16px;
+
+    border-radius: 12px;
+    background-color: var(--white);
+    gap: 12px;
+
+    @include landscape {
+      padding: 12px;
+    }
+  }
+  &__logo {
+  }
+  &__menu {
+    flex-grow: 1;
+
+    @include landscape {
+      position: fixed;
+      z-index: 1;
+
+      overflow-y: hidden;
+
+      height: 100%;
+
+      padding: 124px 0 0;
+
+      pointer-events: none;
+      inset: 0;
+
+      &:not(.is-active) {
+        max-height: 0;
+      }
+    }
+  }
+  &__phone {
+  }
+  &__burger-btn {
+  }
+
+  @include landscape {
+    padding: 0 0 12px;
+  }
+}
+.header-cta {
+  &__link,
+  &__btn {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+
+    width: 50%;
+    padding: 12px;
+
+    transition: background-color 0.3s;
+  }
+  &__link {
+    background-color: var(--yellow-500);
+
+    @include hover {
+      &:hover {
+        background-color: var(--yellow-400);
+      }
+    }
+
+    @include hovernone {
+      &:active {
+        background-color: var(--yellow-400);
+      }
+    }
+  }
+  &__btn {
+    color: inherit;
+    border: none;
+    border-radius: 0;
+    background-color: var(--yellow-400);
+
+    @include hover {
+      &:hover {
+        background-color: var(--yellow-500);
+      }
+    }
+
+    @include hovernone {
+      &:active {
+        background-color: var(--yellow-500);
+      }
+    }
+  }
+  &__icon {
+    width: 16px;
+    height: 16px;
+
+    fill: currentColor;
+  }
+  &__text {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+  }
+}
+.header-logo {
+  &__link {
+    display: block;
+  }
+  &__icon {
+    width: 186px;
+    height: 48px;
+
+    @include landscape {
+      width: 132px;
+      height: 36px;
+    }
+  }
+}
+.header-menu {
+  &__wrapper {
+    @include landscape {
+      overflow-y: auto;
+
+      height: 100%;
+
+      pointer-events: all;
+
+      background-color: var(--gray-100);
+
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  }
+  &__nav {
+    @include landscape {
+      width: 100%;
+      max-width: var(--container-width);
+      margin: 0 auto;
+      padding: 20px var(--container-padding-x);
+    }
+  }
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+
+    @include desktop {
+      gap: 24px;
+    }
+
+    @include landscape {
+      align-items: stretch;
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+  &__unit {
+    &:first-child:has(.header-submenu) {
+      margin: 0 0 0 24px;
+
+      @include landscape {
+        margin: 0;
+      }
+    }
+    &:last-child:has(.header-cart__link) {
+      margin: 0 0 0 auto;
+
+      @include landscape {
+        margin: 0;
+      }
+    }
+    &:has(.header-submenu) {
+      position: relative;
+    }
+
+    @include landscape {
+      border-bottom: 1px solid var(--border);
+    }
+  }
+  &__action {
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+  }
+  &__action > &__link {
+    flex-grow: 1;
+  }
+
+  @include hover {
+    &__action:hover > &__arrow-btn {
+      color: var(--yellow-500);
+    }
+    &__action:hover > &__link {
+      color: var(--yellow-500);
+    }
+  }
+  &__link {
+    padding: 12px 0;
+
+    transition: color 0.3s;
+
+    font-weight: 500;
+    line-height: 1.5;
+
+    @include hover {
+      &:hover {
+        color: var(--yellow-500);
+      }
+    }
+
+    @include hovernone {
+      &:active {
+        color: var(--yellow-500);
+      }
+    }
+
+    @include landscape {
+      display: block;
+
+      padding: 16px 0;
+    }
+  }
+  &__arrow-btn + &__link {
+    position: relative;
+  }
+  &__arrow-btn {
+    position: relative;
+
+    padding: 0;
+
+    transition: color  0.3s;
+
+    border: none;
+    border-radius: 0;
+    background: none;
+
+    @include hovernone {
+      &:active {
+        color: var(--yellow-500);
+      }
+    }
+
+    &::before {
+      position: absolute;
+
+      content: '';
+      inset: -4px;
+
+      @include landscape {
+        inset: -12px;
+      }
+    }
+  }
+  &__arrow-icon {
+    width: 16px;
+    height: 16px;
+
+    transition: transform 0.3s;
+
+    fill: currentColor;
+
+    @include landscape {
+      width: 20px;
+      height: 20px;
+
+      transform: rotate(-90deg);
+    }
+  }
+  &__submenu {
+    position: absolute;
+    top: 100%;
+    left: -24px;
+
+    visibility: hidden;
+
+    width: fit-content;
+    min-width: 300px;
+
+    padding: 12px 24px;
+
+    transition: transform 0.3s;
+    transform: scaleY(0);
+    transform-origin: top;
+
+    border-radius: 12px;
+    background-color: rgba(234, 234, 235, 0.9);
+
+    @include landscape {
+      position: fixed;
+      z-index: 1;
+
+      overflow-y: auto;
+
+      width: 100%;
+      min-width: 100%;
+      padding: 0;
+
+      transition: transform 0.3s;
+
+      transform: translate(100%, 0);
+
+      border-radius: 0;
+      background-color: var(--gray-100);
+      inset: 0;
+
+      &.is-active {
+        transform: translate(0, 0);
+      }
+    }
+  }
+  
+
+  [data-js-dropdown].is-active &__arrow-icon {
+    transform: rotate(180deg);
+  }
+  
+  [data-js-dropdown].is-active &__submenu {
+    transform: scaleY(1);
+  }
+
+  @include hover {
+    &__arrow-btn {
+      pointer-events: none;
+
+      @include landscape {
+        pointer-events: all;
+      }
+    }
+  }
+}
+.header-submenu {
+  &__wrapper {
+    @include landscape {
+      position: relative;
+
+      width: 100%;
+      max-width: var(--container-width);
+      height: 100%;
+      min-height: fit-content;
+      margin: 0 auto;
+      padding: 40px var(--container-padding-x) 20px;
+    }
+  }
+  &__close-btn {
+    display: none;
+
+    @include landscape {
+      position: absolute;
+      top: 20px;
+      right: calc((100% - var(--container-width)) / 2 + var(--container-padding-x));
+
+      display: block;
+
+      padding: 0;
+
+      transition: color 0.3s;
+
+      border: none;
+      border-radius: 0;
+      background: none;
+
+      @include hover {
+        &:hover {
+          color: var(--yellow-500);
+        }
+      }
+
+      @include hovernone {
+        &:active {
+          color: var(--yellow-500);
+        }
+      }
+    }
+  }
+  &__close-icon {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+  &__back-btn {
+    display: none;
+
+    @include landscape {
+      display: flex;
+      align-items: center;
+
+      width: 100%;
+
+      padding: 16px 0;
+
+      transition: color 0.3s;
+
+      color: inherit;
+      border: 1px solid var(--border);
+      border-width: 0 0 1px;
+      border-radius: 0;
+      background: none;
+      gap: 12px;
+
+      @include hover {
+        &:hover {
+          color: var(--yellow-500);
+        }
+      }
+
+      @include hovernone {
+        &:active {
+          color: var(--yellow-500);
+        }
+      }
+    }
+  }
+  &__back-icon {
+    width: 22px;
+    height: 22px;
+    padding: 5px;
+
+    border-radius: 50%;
+
+    fill: currentColor;
+
+    background-color: var(--gray-200);
+  }
+  &__back-name {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  &__list {
+  }
+  &__unit {
+    @include landscape {
+      border-bottom: 1px solid var(--border);
+    }
+  }
+  &__link {
+    display: block;
+
+    padding: 8px 0;
+
+    transition: color 0.3s;
+
+    font-weight: 500;
+    line-height: 1.5;
+
+    @include hover {
+      &:hover {
+        color: var(--yellow-500);
+      }
+    }
+
+    @include hovernone {
+      &:active {
+        color: var(--yellow-500);
+      }
+    }
+
+    @include landscape {
+      padding: 16px 0;
+    }
+  }
+}
+.header-cart {
+  &__link {
+    position: relative;
+
+    display: flex;
+
+    padding: 12px;
+
+    border-radius: 6px;
+    background-color: var(--gray-200);
+
+    @include landscape {
+      display: flex;
+      align-items: center;
+
+      padding: 16px 0;
+      gap: 16px;
+
+      border-radius: 0;
+      background: none;
+    }
+
+    &::before {
+      position: absolute;
+      top: 7px;
+      right: 5px;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      min-width: 16px;
+      height: 16px;
+      padding: 2px;
+
+      content: attr(data-cart-count);
+
+      color: var(--white);
+      border-radius: 8px;
+      background-color: var(--blue);
+
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1;
+
+      @include landscape {
+        top: 11px;
+        right: calc(100% - 31px);
+      }
+    }
+  }
+  &__icon {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+
+    @include landscape {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  &__text {
+    display: none;
+    @include landscape {
+      display: inline-block;
+    }
+  }
+}
+.header-mobile-cart {
+  &__link {
+    position: relative;
+
+    display: none;
+
+    @include landscape {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 32px;
+      height: 32px;
+      margin: 0 0 0 auto;
+      padding: 6px;
+
+      transition: background-color 0.3s;
+
+      color: inherit;
+      border-radius: 6px;
+      background-color: var(--gray-200);
+    }
+
+    @include hover {
+      &:hover {
+        background-color: var(--yellow-400);
+      }
+    }
+
+    @include hovernone {
+      &:active {
+        background-color: var(--yellow-400);
+      }
+    }
+
+    &::before {
+      position: absolute;
+      top: 0;
+      right: -4px;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      min-width: 16px;
+      height: 16px;
+      padding: 2px;
+
+      content: attr(data-cart-count);
+
+      color: var(--white);
+      border-radius: 8px;
+      background-color: var(--blue);
+
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1;
+    }
+  }
+  &__icon {
+    width: 20px;
+    height: 20px;
+
+    fill: currentColor;
+  }
+}
+.header-phone {
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 12px 24px;
+
+    transition: background-color 0.3s;
+
+    border-radius: 6px;
+    border: none;
+    background-color: var(--yellow-500);
+    color: inherit;
+
+    @include hover {
+      &:hover {
+        background-color: var(--yellow-400);
+      }
+    }
+
+    @include hovernone {
+      &:active {
+        background-color: var(--yellow-400);
+      }
+    }
+
+    @include landscape {
+      display: none;
+    }
+
+    @include phone {
+      display: none;
+    }
+  }
+  &__text {
+    font-weight: 500;
+    line-height: 1;
+
+    @include landscape {
+      display: none;
+    }
+  }
+  &__icon {
+    display: none;
+
+    @include landscape {
+      display: block;
+
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+  }
+}
+.header-burger {
+  &__btn {
+    display: none;
+
+    @include landscape {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      flex-direction: column;
+      justify-content: space-between;
+      order: 1;
+
+      width: 16px;
+      height: 16px;
+      padding: 0;
+
+      transition: color 0.3s;
+      color: inherit;
+
+      border: none;
+      border-radius: 0;
+      background: none;
+      margin-left: 10px;
+
+      @include hover {
+        &:hover {
+          color: var(--yellow-500);
+        }
+      }
+
+      @include hovernone {
+        &:active {
+          color: var(--yellow-500);
+        }
+      }
+    }
+  }
+  &__line {
+    flex-shrink: 0;
+
+    height: 2px;
+
+    transition: transform 0.3s;
+
+    background-color: currentColor;
+
+    &:nth-child(1) {
+      width: 100%;
+    }
+    &:nth-child(2) {
+      width: 10px;
+
+      transform-origin: right;
+    }
+    &:nth-child(3) {
+      width: 100%;
+    }
+  }
+
+  &__btn.is-active &__line {
+    &:nth-child(1) {
+      transform: translateY(7px) rotate(45deg) scaleX(1.4);
+    }
+    &:nth-child(2) {
+      transform: scaleX(0);
+    }
+    &:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg) scaleX(1.4);
+    }
+  }
+}

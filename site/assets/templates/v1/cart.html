@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Сайт</title>
+	<link rel="stylesheet" href="css/style.min.css">
+	<script src="js/main.min.js" defer> </script>
+</head>
+
+<body>
+	<div class="modal">
+		<div class="modal__overlay">
+			<form class="modal__window modal-window" data-modal-target="modal">
+				<h2 class="modal-window__title">Оставить заявку</h2>
+				<label class="modal-window__field">
+					<input class="modal-window__input" type="text" placeholder="Имя">
+				</label>
+				<label class="modal-window__field" data-phone>
+					<input class="modal-window__input" type="tel" placeholder="+7 (___) ___-__-__">
+				</label>
+				<label class="modal-window__field">
+					<input class="modal-window__input" type="email" placeholder="Email">
+				</label>
+				<label class="modal-window__field modal-window__field-message">
+					<textarea class="modal-window__message" placeholder="Сообщение" rows="4"></textarea>
+				</label>
+				<label class="modal-window__agree">
+					<input class="modal-window__agree-input" type="checkbox">
+					<span class="modal-window__agree-text">Даю согласие на обработку данных</span>
+				</label>
+				<button class="modal-window__btn" type="submit">Оставить заявку</button>
+				<button class="modal-window__close-btn" type="button">
+					<svg class="modal-window__close-icon">
+						<use xlink:href="..//assets/templates/v1/img/sprite.svg#close"> </use>
+					</svg>
+				</button>
+			</form>
+		</div>
+	</div>
+	<div class="wrapper">
+		<header class="header">
+			<div class="container">
+				<div class="header__cta header-cta">
+					<a class="header-cta__link" href="tel:+74951234567">
+						<svg class="header-cta__icon">
+							<use xlink:href=".//assets/templates/v1/img/sprite.svg#outgoing"> </use>
+						</svg>
+						<span class="header-cta__text">+7 (495) 123-45-67</span>
+					</a>
+					<button class="header-cta__btn" data-modal-path="modal">
+						<svg class="header-cta__icon">
+							<use xlink:href=".//assets/templates/v1/img/sprite.svg#incoming"> </use>
+						</svg>
+						<span class="header-cta__text">Заказать звонок</span>
+					</button>
+				</div>
+				<div class="header__wrapper">
+					<a class="header__logo header-logo__link" href="#">
+						<svg class="header-logo__icon">
+							<use xlink:href=".//assets/templates/v1/img/multi.svg#logo"> </use>
+						</svg>
+					</a>
+					<a class="header__mobile-cart header-mobile-cart__link" href="cart.html" data-cart-count="76" aria-label="Корзина">
+						<svg class="header-mobile-cart__icon">
+							<use xlink:href=".//assets/templates/v1/img/sprite.svg#cart"></use>
+						</svg>
+					</a>
+					<button class="header__burger-btn header-burger__btn" data-js-burger-btn>
+						<span class="header-burger__line"> </span>
+						<span class="header-burger__line"> </span>
+						<span class="header-burger__line"> </span>
+					</button>
+					<div class="header__menu header-menu" data-js-menu>
+						<div class="header-menu__wrapper">
+							<nav class="header-menu__nav">
+								<ul class="header-menu__list">
+									<li class="header-menu__unit" data-js-dropdown>
+										<div class="header-menu__action" data-js-submenu-action>
+											<button class="header-menu__arrow-btn" data-js-submenu-arrow-btn>
+												<svg class="header-menu__arrow-icon">
+													<use xlink:href=".//assets/templates/v1/img/sprite.svg#down"> </use>
+												</svg>
+											</button>
+											<a class="header-menu__link" href="#">Каталог</a>
+										</div>
+										<div class="header-menu__submenu header-submenu" data-js-submenu>
+											<div class="header-submenu__wrapper">
+												<button class="header-submenu__close-btn">
+													<svg class="header-submenu__close-icon">
+														<use xlink:href=".//assets/templates/v1/img/sprite.svg#close"> </use>
+													</svg>
+												</button>
+												<button class="header-submenu__back-btn" data-js-submenu-back-btn>
+													<svg class="header-submenu__back-icon">
+														<use xlink:href=".//assets/templates/v1/img/sprite.svg#back"> </use>
+													</svg>
+													<span class="header-submenu__back-name">Каталог</span>
+												</button>
+												<ul class="header-submenu__list">
+													<li class="header-submenu__unit">
+														<a class="header-submenu__link" href="#">Мебель лофт</a>
+													</li>
+													<li class="header-submenu__unit">
+														<a class="header-submenu__link" href="#">Мангалы</a>
+													</li>
+													<li class="header-submenu__unit">
+														<a class="header-submenu__link" href="#">Поленницы</a>
+													</li>
+													<li class="header-submenu__unit">
+														<a class="header-submenu__link" href="#">Для крыльца</a>
+													</li>
+													<li class="header-submenu__unit">
+														<a class="header-submenu__link" href="#">Скамейки</a>
+													</li>
+													<li class="header-submenu__unit">
+														<a class="header-submenu__link" href="#">Ворота и калитки</a>
+													</li>
+												</ul>
+											</div>
+										</div>
+									</li>
+									<li class="header-menu__unit">
+										<a class="header-menu__link" href="#">Услуги</a>
+									</li>
+									<li class="header-menu__unit">
+										<a class="header-menu__link" href="#">Наши работы</a>
+									</li>
+									<li class="header-menu__unit">
+										<a class="header-menu__link" href="#">О нас</a>
+									</li>
+									<li class="header-menu__unit">
+										<a class="header-menu__link" href="#">Контакты</a>
+									</li>
+									<li class="header-menu__unit">
+										<a class="header-menu__link header-cart__link" href="cart.html" data-cart-count="76">
+											<svg class="header-cart__icon">
+												<use xlink:href=".//assets/templates/v1/img/sprite.svg#cart"> </use>
+											</svg>
+											<span class="header-cart__text">Корзина</span>
+										</a>
+									</li>
+								</ul>
+							</nav>
+						</div>
+					</div>
+					<button class="header__phone header-phone__link" type="button" data-modal-path="modal">
+						<span class="header-phone__text">+7 (495) 123-45-67</span>
+						<svg class="header-phone__icon">
+							<use xlink:href=".//assets/templates/v1/img/sprite.svg#phone"> </use>
+						</svg>
+					</button>
+				</div>
+			</div>
+		</header>
+		<main class="main">
+			<section class="cart">
+				<div class="container">
+					<div class="promo">
+						<nav class="promo__breadcrumbs breadcrumbs">
+							<ul class="breadcrumbs__list">
+								<li class="breadcrumbs__unit">
+									<a class="breadcrumbs__link" href="#">Главная</a>
+								</li>
+								<li class="breadcrumbs__unit">
+									<a class="breadcrumbs__link is-active" href="#">Корзина</a>
+								</li>
+							</ul>
+						</nav>
+						<h1 class="promo__title">Корзина</h1>
+					</div>
+					<div class="cart__wrapper">
+						<div class="cart__inner">
+							<div class="cart__item cart-item">
+								<img class="cart-item__img" src=".//assets/templates/v1/img/card-1.jpg" alt="#">
+								<div class="cart-item__content">
+									<div class="cart-item__info">
+										<p class="cart-item__title">Каркас 4 ступени с сеткой ПВЛ</p>
+										<span class="cart-item__price">16 800 ₽</span>
+									</div>
+									<div class="cart-item__controls">
+										<div class="cart-item__counter">
+											<div class="cart-item__counter-btns">
+												<button class="cart-item__counter-btn" data-js-counter-minus>
+													<svg class="cart-item__counter-icon">
+														<use xlink:href=".//assets/templates/v1/img/sprite.svg#minus"> </use>
+													</svg>
+												</button>
+												<button class="cart-item__counter-btn" data-js-counter-plus>
+													<svg class="cart-item__counter-icon">
+														<use xlink:href=".//assets/templates/v1/img/sprite.svg#plus"> </use>
+													</svg>
+												</button>
+											</div>
+											<input class="cart-item__counter-input" type="number" value="1" data-js-counter>
+										</div>
+										<button class="cart-item__remove-btn">
+											<svg class="cart-item__remove-icon">
+												<use xlink:href=".//assets/templates/v1/img/sprite.svg#remove"> </use>
+											</svg>
+										</button>
+									</div>
+								</div>
+							</div>
+							<div class="cart__item cart-item">
+								<img class="cart-item__img" src=".//assets/templates/v1/img/card-1.jpg" alt="#">
+								<div class="cart-item__content">
+									<div class="cart-item__info">
+										<p class="cart-item__title">Подстолье в стиле ЛОФТ 700х590 из трубы 50х25</p>
+										<span class="cart-item__price">3 600 ₽</span>
+									</div>
+									<div class="cart-item__controls">
+										<div class="cart-item__counter">
+											<div class="cart-item__counter-btns">
+												<button class="cart-item__counter-btn" data-js-counter-minus>
+													<svg class="cart-item__counter-icon">
+														<use xlink:href=".//assets/templates/v1/img/sprite.svg#minus"> </use>
+													</svg>
+												</button>
+												<button class="cart-item__counter-btn" data-js-counter-plus>
+													<svg class="cart-item__counter-icon">
+														<use xlink:href=".//assets/templates/v1/img/sprite.svg#plus"> </use>
+													</svg>
+												</button>
+											</div>
+											<input class="cart-item__counter-input" type="text" value="1" data-js-counter>
+										</div>
+										<button class="cart-item__remove-btn">
+											<svg class="cart-item__remove-icon">
+												<use xlink:href=".//assets/templates/v1/img/sprite.svg#remove"> </use>
+											</svg>
+										</button>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="cart__total cart-total">
+							<h2 class="cart-total__title">Итого</h2>
+							<dl class="cart-total__list">
+								<dt class="cart-total__unit-name">Количество товаров</dt>
+								<dd class="cart-total__unit-data">3</dd>
+								<dt class="cart-total__unit-name">Сумма</dt>
+								<dd class="cart-total__unit-data">16 800 ₽</dd>
+								<dt class="cart-total__unit-name">Сумма заказа</dt>
+								<dd class="cart-total__unit-data">16 800 ₽</dd>
+							</dl>
+							<button class="cart-total__btn">Перейти к оформлению</button>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+		<footer class="footer">
+			<div class="container">
+				<div class="footer__wrapper">
+					<div class="footer__promo">
+						<a class="footer__logo footer-logo__link" href="#">
+							<svg class="footer-logo__icon">
+								<use xlink:href=".//assets/templates/v1/img/multi.svg#logo"> </use>
+							</svg>
+						</a>
+						<address class="footer__address">Санкт-Петербург, ул. Промышленная, 12</address>
+					</div>
+					<div class="footer__inner">
+						<nav class="footer__menu footer-menu__nav">
+							<div class="footer__item footer-item">
+								<a class="footer-item__name" href="#">Каталог</a>
+								<ul class="footer-menu__list">
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Мебельный лофт</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Мангалы</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Поленницы</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Для крыльца</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Скамейки</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Ворота и калитки</a>
+									</li>
+								</ul>
+							</div>
+							<div class="footer__item footer-item">
+								<p class="footer-item__name">О компании</p>
+								<ul class="footer-menu__list">
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Каталог</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Услуги</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Цены</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Наши работы</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">О нас</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Контакты</a>
+									</li>
+								</ul>
+							</div>
+						</nav>
+						<div class="footer__item footer-item">
+							<p class="footer-item__name">Контакты</p>
+							<div class="footer__contacts">
+								<a class="footer__contact-link" href="tel:+74951234567">+7 (495) 123-45-67</a>
+								<a class="footer__contact-link" href="mailto:info@monodom.ru">info@monodom.ru</a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="footer__info">
+					<p class="footer__copyright">© 2025 «Монодом - дом с душой»</p>
+					<a class="footer__author" href="#" rel="author">Разработка сайта - Pasternak.DEV </a>
+				</div>
+			</div>
+		</footer>
+	</div>
+</body>
+
+</html>

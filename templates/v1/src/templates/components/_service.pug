@@ -1,0 +1,67 @@
+section.service
+  .container
+    .promo
+      nav.promo__breadcrumbs.breadcrumbs
+        ul.breadcrumbs__list
+          li.breadcrumbs__unit
+            a.breadcrumbs__link(href="#") Главная
+          li.breadcrumbs__unit
+            a.breadcrumbs__link(href="#") Услуги
+          li.breadcrumbs__unit
+            a.breadcrumbs__link(href="#") Монтаж заборов «под ключ»
+          li.breadcrumbs__unit
+            a.breadcrumbs__link.is-active(href="#") Мангалы
+    .service__wrapper
+      .service__inner 
+        .service__item
+          h1.service__title Монтаж заборов «под ключ»
+          img.service__img(src="./img/service-img.jpg", alt="#")
+          button.service__btn Оставить заявку
+          p.service__text Если вы ищете надёжный мангал для дачи, пикника или отдыха на природе — вы попали по адресу. В нашем каталоге представлены десятки моделей: от компактных складных мангалов до массивных стационарных конструкций из стали и чугуна. Все изделия отличаются долговечностью, продуманной конструкцией и удобством в использовании.
+        .service__item
+          ul.service__list
+            li.service__unit.service-unit
+              svg.service-unit__icon
+                use(xlink:href="./img/sprite.svg#shieldReverse") 
+              p.service-unit__text Гарантия до 5 лет
+            li.service__unit.service-unit
+              svg.service-unit__icon
+                use(xlink:href="./img/sprite.svg#sale") 
+              p.service-unit__text Скидки до 50%
+            li.service__unit.service-unit
+              svg.service-unit__icon
+                use(xlink:href="./img/sprite.svg#smile") 
+              p.service-unit__text Качество
+        .service__item.service__content
+          .service__roll.service-roll
+            p.service-roll__name Почему выбирают нас:
+            ul.service-roll__list.service-roll__list--disc
+              li.service-roll__unit Собственное производство и контроль качества.
+              li.service-roll__unit Выгодные цены без посредников.
+              li.service-roll__unit Быстрая доставка по всей Беларуси / России / СНГ (укажи нужное).
+              li.service-roll__unit Гарантия на всю продукцию.
+          .service__paragraphs
+            p.service__paragraph Приготовление шашлыков, стейков и овощей на мангале — это не просто процесс, а настоящее удовольствие. Выберите подходящую модель, и наслаждайтесь вкусом блюд, приготовленных на живом огне!
+            p.service__paragraph Если вы хотите купить мангал для вкусных шашлыков и уютных вечеров на природе, в нашем каталоге вы найдёте всё необходимое. Мы предлагаем широкий выбор мангалов — от компактных складных моделей до прочных стационарных конструкций из стали и чугуна. Каждый мангал разработан с учётом удобства, долговечности и безопасности при использовании.
+          .service__roll.service-roll
+            p.service-roll__name Преимущества наших мангалов
+            ol.service-roll__list.service-roll__list--num
+              li.service-roll__unit Долговечность и прочность. Мы используем только качественную сталь и надёжные крепления.
+              li.service-roll__unit Удобство эксплуатации. Лёгкая сборка и разборка, комфортная высота, эргономичный дизайн.
+              li.service-roll__unit Разнообразие моделей. С крышкой, решёткой, полкой, колёсиками — для любых условий и задач.
+              li.service-roll__unit Выгодная цена. Мы предлагаем мангалы недорого — напрямую от производителя, без наценок посредников.
+              li.service-roll__unit Быстрая доставка по всей Беларуси / России (указать нужное).
+      .service__cta.service-cta
+        p.service-cta__title Оставить заявку
+        label.service-cta__field
+          input.service-cta__input(type="text", placeholder="Имя")
+        label.service-cta__field(data-phone)
+          input.service-cta__input(type="tel", placeholder="+7 (___) ___-__-__")
+        label.service-cta__agree
+          input.service-cta__agree-input(type="checkbox")
+          span.service-cta__agree-text Даю согласие на обработку данных
+        button.service-cta__btn 
+          span.service-cta__btn-text Заказать услугу
+          svg.service-cta__btn-icon
+            use(xlink:href="./img/sprite.svg#more") 
+        

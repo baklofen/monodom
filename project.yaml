@@ -1,0 +1,157 @@
+modx:
+  version: "^3"              # ставим стабильную 3.x через composer
+  keep_setup_dir: false
+
+db:
+  host: db
+  name: ${MYSQL_DATABASE}
+  user: ${MYSQL_USER}
+  password: ${MYSQL_ROOT_PASSWORD}
+  table_prefix: modx_
+  charset: utf8mb4
+  collation: utf8mb4_general_ci
+
+admin:
+  username: ${MODX_ADMIN_USER}
+  email: ${MODX_ADMIN_EMAIL}
+  password: ${MODX_ADMIN_PASSWORD}
+
+paths:
+  manager_folder: ${MODX_MANAGER_FOLDER}
+  connectors_folder: connectors
+
+site:
+  http_host: ${APP_DOMAIN}
+  language: ru
+
+# Установка пакетов
+
+packages:
+  base:
+    - pdoTools
+    - FormIt
+    - MIGX
+  project: []   # сюда допишутся пакеты под конкретный проект на шаге 5
+
+# Настройка системы
+
+settings:
+  site_name: "Монодом - Дом с душой"
+  # site_url вычисляется из site.http_host и CADDY_HTTPS_PORT,
+  # либо задай явно: site_url: https://${APP_DOMAIN}/
+  friendly_urls: true
+  use_alias_path: true
+  pdotools_fenom_parser: true
+  pdotools_fenom_modx: true
+  topmenu_show_descriptions: false
+  publish_default: true
+
+# Создание категорий и подкатегорий. Структуры для элементов, для удобного отображения и работы.
+
+categories:
+  - name: Шаблоны
+    children:
+      - name: Главная
+      - name: Внутренние страницы
+  - name: TV
+    children:
+      - name: Общие
+      - name: SEO
+        children:
+          - name: Заголовок
+          - name: Подзаголовок
+  - name: Чанки
+    children:
+      - name: Общие
+      - name: Блоки главной
+  - name: Сниппеты
+
+# Создание элементов (шаблоны, чанки, сниппеты)
+
+elements:
+  default_source: 1   # файловый источник с basePath = корень сайта (стандартный Filesystem)
+
+chunks:
+  - name: header
+    category: "Чанки/Общие"
+    static_file: "chunks/header.tpl"   # статичный, файл на диске
+
+  - name: footer
+    category: "Чанки/Общие"
+    content: "<footer>[[$copyright]]</footer>"    # обычный inline-контент
+
+snippets:
+  - name: getNews
+    category: "Сниппеты"
+    static_file: "snippets/getNews.php"
+
+templates:
+  - name: home
+    category: "Шаблоны/Главная"
+    content: "{include 'file:templates/index/index.tpl'}"
+
+  - name: inner_page
+    category: "Шаблоны/Внутренние страницы"
+    content: "{include 'file:templates/index/inner.tpl'}"
+
+# Создание параметров
+
+tvs:
+  - name: seo_title
+    category: "TV/SEO"
+    caption: "SEO Title"
+    type: text
+    templates:
+      - home
+      - inner_page
+
+  - name: seo_description
+    category: "TV/SEO"
+    caption: "SEO Description"
+    type: textarea
+    templates:
+      - home
+      - inner_page
+
+  - name: hero_image
+    category: "TV/Общие"
+    caption: "Фоновое изображение"
+    type: image
+    templates:
+      - home        # привязан только к главной, на inner_page недоступен
+
+# Создание ресурсов
+
+resources:
+  - pagetitle: "Главная"
+    alias: ""
+    template: home
+    published: true
+    isfolder: true          # у корневого ресурса обычно будут дети
+
+  - pagetitle: "О компании"
+    alias: about
+    template: inner_page
+    published: true
+    isfolder: true
+    longtitle: "О нашей компании"
+    description: "Узнайте больше о компании и нашей команде"
+    introtext: "Мы занимаемся разработкой сайтов с 2015 года."
+    content: "<p>Полный текст страницы...</p>"
+    menutitle: "О нас"
+    children:
+      - pagetitle: "История"
+        alias: history
+        template: inner_page
+        published: true
+        description: "История компании по годам"
+
+      - pagetitle: "Команда"
+        alias: team
+        template: inner_page
+        published: false      # черновик, пока не публикуем
+
+  - pagetitle: "Контакты"
+    alias: contacts
+    template: inner_page
+    published: true

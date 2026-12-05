@@ -1,0 +1,222 @@
+.contact {
+  padding: 0 0 60px;
+
+  @include landscape {
+    padding: 0 0 30px;
+  }
+  &__wrapper {
+    display: flex;
+    gap: 40px;
+
+    padding: 40px;
+
+    border-radius: 12px;
+    background-color: var(--white);
+
+    @include landscape {
+      flex-direction: column;
+
+      padding: 20px;
+    }
+  }
+  &__content {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    width: calc((100% + 80px) / 3 - 16px);
+    gap: 32px;
+
+    @include landscape {
+      width: 100%;
+      gap: 20px;
+    }
+  }
+  &__info {
+  }
+  &__address {
+    margin: 0 0 32px;
+
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    @include landscape {
+      margin: 0 0 20px;
+
+      letter-spacing: -0.03em;
+
+      font-size: 24px;
+    }
+  }
+  &__list {
+  }
+  &__unit {
+    display: flex;
+    gap: 24px;
+
+    & + & {
+      margin: 24px 0 0;
+
+      @include landscape {
+        margin: 16px 0 0;
+      }
+    }
+
+    @include landscape {
+      gap: 16px;
+    }
+  }
+  &__cta {
+  }
+  &__btn {
+    margin: 0 0 16px;
+
+    transition: background-color 0.3s;
+
+    border: none;
+    background-color: var(--yellow-500);
+
+    font-size: 16px;
+
+    @include hover {
+      &:hover {
+        background-color: var(--yellow-400);
+      }
+    }
+
+    @include hovernone {
+      &:active {
+        background-color: var(--yellow-400);
+      }
+    }
+
+    @include landscape {
+      margin: 0 0 12px;
+
+      font-size: 16px;
+    }
+  }
+  &__download {
+    transition: background-color 0.3s, color 0.3s;
+
+    background-color: var(--gray-200);
+
+    font-size: 14px;
+
+    @include hover {
+      &:hover {
+        color: var(--white);
+        background-color: var(--black);
+      }
+    }
+
+    @include hovernone {
+      &:active {
+        color: var(--white);
+        background-color: var(--black);
+      }
+    }
+  }
+  &__btn,
+  &__download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    height: 48px;
+    padding: 8px;
+
+    border-radius: 6px;
+
+    font-weight: 500;
+
+    @include landscape {
+      height: 44px;
+    }
+  }
+  &__map-wrapper {
+    flex-grow: 1;
+
+    height: 100%;
+    min-height: 500px;
+
+    border-radius: 6px;
+    background-color: var(--gray-200);
+
+    @include landscape {
+      height: 220px;
+      min-height: 220px;
+    }
+  }
+}
+.contact-unit {
+
+  &__icon {
+    flex-shrink: 0;
+
+    width: 52px;
+    height: 52px;
+    padding: 14px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    fill: var(--gray-500);
+
+    @include landscape {
+      width: 44px;
+      height: 44px;
+      padding: 12px;
+    }
+  }
+  &__info {
+  }
+  &__name {
+    margin: 0 0 8px;
+
+    color: var(--gray-500);
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+
+    @include landscape {
+      margin: 0 0 4px;
+
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  }
+  &__value {
+    font-size: 16px;
+    line-height: 1.5;
+
+    &[href] {
+      transition: color 0.3s;
+
+      @include hover {
+        &:hover {
+          color: var(--yellow-500);
+        }
+      }
+
+      @include hovernone {
+        &:active {
+          color: var(--yellow-500);
+        }
+      }
+    }
+
+    @include landscape {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  }
+}
+
+[class*="copyrights-pane"] {
+  display: none !important;
+}

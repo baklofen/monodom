@@ -1,0 +1,150 @@
+.company {
+  &__wrapper {
+    display: flex;
+    gap: 24px;
+
+    @include notebook {
+      flex-wrap: wrap;
+    }
+
+    @include landscape {
+      flex-direction: column;
+    }
+  }
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    justify-content: space-between;
+
+    width: calc(50% - 12px);
+
+    @include notebook {
+      display: contents;
+    }
+  }
+  &__info {
+    @include notebook {
+      width: calc(50% - 12px);
+    }
+
+    @include landscape {
+      width: 100%;
+    }
+  }
+  &__title {
+    margin: 0 0 20px;
+
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.1;
+
+    @include notebook {
+      font-size: 32px;
+    }
+
+    @include landscape {
+      margin: 0 0 16px;
+
+      letter-spacing: -0.03em;
+
+      font-size: 24px;
+      line-height: 1.2;
+    }
+  }
+  &__text {
+    font-size: 16px;
+    line-height: 1.5;
+
+    @include landscape {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  }
+  &__paragraph {
+    & + & {
+      margin: 24px 0 0;
+
+      @include landscape {
+        margin: 20px 0 0;
+      }
+    }
+  }
+  &__list {
+    display: flex;
+    gap: 20px;
+
+    @include notebook {
+      order: 1;
+
+      width: 100%;
+    }
+
+    @include landscape {
+      flex-direction: column;
+      gap: 16px;
+    }
+  }
+  &__unit {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    width: calc(100% / 3 - 40px / 3);
+    
+    &:not(:last-child) {
+      padding: 0 20px 0 0;
+
+      border-right: 1px solid var(--border);
+
+      @include landscape {
+        padding: 0 0 16px;
+
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    @include landscape {
+      align-items: center;
+      flex-direction: row;
+
+      width: 100%;
+      gap: 12px;
+    }
+  }
+  &__unit-icon {
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+
+    border-radius: 6px;
+    background-color: var(--yellow-500);
+    fill: currentColor;
+  }
+  &__unit-text {
+    font-size: 16px;
+    line-height: 1.5;
+
+    @include landscape {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  }
+  &__img {
+    width: calc(50% - 12px);
+    min-height: 100%;
+    object-fit: cover;
+
+    border-radius: 12px;
+
+    @include landscape {
+      order: -1;
+
+      width: 100%;
+      min-height: auto;
+      max-height: 220px;
+    }
+  }
+}

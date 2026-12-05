@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Сайт</title>
+	<link rel="stylesheet" href="css/style.min.css">
+	<script src="js/main.min.js" defer> </script>
+</head>
+
+<body>
+	<div class="modal">
+		<div class="modal__overlay">
+			<form class="modal__window modal-window" data-modal-target="modal">
+				<h2 class="modal-window__title">Оставить заявку</h2>
+				<label class="modal-window__field">
+					<input class="modal-window__input" type="text" placeholder="Имя">
+				</label>
+				<label class="modal-window__field" data-phone>
+					<input class="modal-window__input" type="tel" placeholder="+7 (___) ___-__-__">
+				</label>
+				<label class="modal-window__field">
+					<input class="modal-window__input" type="email" placeholder="Email">
+				</label>
+				<label class="modal-window__field modal-window__field-message">
+					<textarea class="modal-window__message" placeholder="Сообщение" rows="4"></textarea>
+				</label>
+				<label class="modal-window__agree">
+					<input class="modal-window__agree-input" type="checkbox">
+					<span class="modal-window__agree-text">Даю согласие на обработку данных</span>
+				</label>
+				<button class="modal-window__btn" type="submit">Оставить заявку</button>
+				<button class="modal-window__close-btn" type="button">
+					<svg class="modal-window__close-icon">
+						<use xlink:href="..//assets/templates/v1/img/sprite.svg#close"> </use>
+					</svg>
+				</button>
+			</form>
+		</div>
+	</div>
+	<div class="wrapper">
+		<header class="header">
+			<div class="container">
+				<div class="header__cta header-cta">
+					<a class="header-cta__link" href="tel:+74951234567">
+						<svg class="header-cta__icon">
+							<use xlink:href=".//assets/templates/v1/img/sprite.svg#outgoing"> </use>
+						</svg>
+						<span class="header-cta__text">+7 (495) 123-45-67</span>
+					</a>
+					<button class="header-cta__btn" data-modal-path="modal">
+						<svg class="header-cta__icon">
+							<use xlink:href=".//assets/templates/v1/img/sprite.svg#incoming"> </use>
+						</svg>
+						<span class="header-cta__text">Заказать звонок</span>
+					</button>
+				</div>
+				<div class="header__wrapper">
+					<a class="header__logo header-logo__link" href="#">
+						<svg class="header-logo__icon">
+							<use xlink:href=".//assets/templates/v1/img/multi.svg#logo"> </use>
+						</svg>
+					</a>
+					<a class="header__mobile-cart header-mobile-cart__link" href="cart.html" data-cart-count="76" aria-label="Корзина">
+						<svg class="header-mobile-cart__icon">
+							<use xlink:href=".//assets/templates/v1/img/sprite.svg#cart"></use>
+						</svg>
+					</a>
+					<button class="header__burger-btn header-burger__btn" data-js-burger-btn>
+						<span class="header-burger__line"> </span>
+						<span class="header-burger__line"> </span>
+						<span class="header-burger__line"> </span>
+					</button>
+					<div class="header__menu header-menu" data-js-menu>
+						<div class="header-menu__wrapper">
+							<nav class="header-menu__nav">
+								<ul class="header-menu__list">
+									<li class="header-menu__unit" data-js-dropdown>
+										<div class="header-menu__action" data-js-submenu-action>
+											<button class="header-menu__arrow-btn" data-js-submenu-arrow-btn>
+												<svg class="header-menu__arrow-icon">
+													<use xlink:href=".//assets/templates/v1/img/sprite.svg#down"> </use>
+												</svg>
+											</button>
+											<a class="header-menu__link" href="#">Каталог</a>
+										</div>
+										<div class="header-menu__submenu header-submenu" data-js-submenu>
+											<div class="header-submenu__wrapper">
+												<button class="header-submenu__close-btn">
+													<svg class="header-submenu__close-icon">
+														<use xlink:href=".//assets/templates/v1/img/sprite.svg#close"> </use>
+													</svg>
+												</button>
+												<button class="header-submenu__back-btn" data-js-submenu-back-btn>
+													<svg class="header-submenu__back-icon">
+														<use xlink:href=".//assets/templates/v1/img/sprite.svg#back"> </use>
+													</svg>
+													<span class="header-submenu__back-name">Каталог</span>
+												</button>
+												<ul class="header-submenu__list">
+													<li class="header-submenu__unit">
+														<a class="header-submenu__link" href="#">Мебель лофт</a>
+													</li>
+													<li class="header-submenu__unit">
+														<a class="header-submenu__link" href="#">Мангалы</a>
+													</li>
+													<li class="header-submenu__unit">
+														<a class="header-submenu__link" href="#">Поленницы</a>
+													</li>
+													<li class="header-submenu__unit">
+														<a class="header-submenu__link" href="#">Для крыльца</a>
+													</li>
+													<li class="header-submenu__unit">
+														<a class="header-submenu__link" href="#">Скамейки</a>
+													</li>
+													<li class="header-submenu__unit">
+														<a class="header-submenu__link" href="#">Ворота и калитки</a>
+													</li>
+												</ul>
+											</div>
+										</div>
+									</li>
+									<li class="header-menu__unit">
+										<a class="header-menu__link" href="#">Услуги</a>
+									</li>
+									<li class="header-menu__unit">
+										<a class="header-menu__link" href="#">Наши работы</a>
+									</li>
+									<li class="header-menu__unit">
+										<a class="header-menu__link" href="#">О нас</a>
+									</li>
+									<li class="header-menu__unit">
+										<a class="header-menu__link" href="#">Контакты</a>
+									</li>
+									<li class="header-menu__unit">
+										<a class="header-menu__link header-cart__link" href="cart.html" data-cart-count="76">
+											<svg class="header-cart__icon">
+												<use xlink:href=".//assets/templates/v1/img/sprite.svg#cart"> </use>
+											</svg>
+											<span class="header-cart__text">Корзина</span>
+										</a>
+									</li>
+								</ul>
+							</nav>
+						</div>
+					</div>
+					<button class="header__phone header-phone__link" type="button" data-modal-path="modal">
+						<span class="header-phone__text">+7 (495) 123-45-67</span>
+						<svg class="header-phone__icon">
+							<use xlink:href=".//assets/templates/v1/img/sprite.svg#phone"> </use>
+						</svg>
+					</button>
+				</div>
+			</div>
+		</header>
+		<main class="main">
+			<section class="catalog">
+				<div class="container">
+					<div class="promo">
+						<nav class="promo__breadcrumbs breadcrumbs">
+							<ul class="breadcrumbs__list">
+								<li class="breadcrumbs__unit">
+									<a class="breadcrumbs__link" href="#">Главная</a>
+								</li>
+								<li class="breadcrumbs__unit">
+									<a class="breadcrumbs__link is-active" href="#">Каталог</a>
+								</li>
+							</ul>
+						</nav>
+						<h1 class="promo__title">Каталог продукции</h1>
+					</div>
+					<div class="catalog__wrapper">
+						<div class="catalog__filter filter">
+							<div class="filter__wrapper">
+								<p class="filter__title">Фильтр товаров</p>
+								<div class="filter__inner">
+									<div class="filter__item">
+										<button class="filter__item-btn">Категории товаров</button>
+										<div class="filter__item-content">
+											<div class="filter__item-box filter__radio-wrapper">
+												<label class="filter__radio-field">
+													<input class="filter__radio-input" type="radio" name="category" value="1">
+													<span class="filter__radio-text">Все категории</span>
+												</label>
+												<label class="filter__radio-field">
+													<input class="filter__radio-input" type="radio" name="category" value="2">
+													<span class="filter__radio-text">Ворота и калитки</span>
+												</label>
+												<label class="filter__radio-field">
+													<input class="filter__radio-input" type="radio" name="category" value="3">
+													<span class="filter__radio-text">Поленницы</span>
+												</label>
+												<label class="filter__radio-field">
+													<input class="filter__radio-input" type="radio" name="category" value="4">
+													<span class="filter__radio-text">Для крыльца</span>
+												</label>
+												<label class="filter__radio-field">
+													<input class="filter__radio-input" type="radio" name="category" value="5">
+													<span class="filter__radio-text">Мангалы</span>
+												</label>
+											</div>
+										</div>
+									</div>
+									<div class="filter__item">
+										<button class="filter__item-btn">Цена, ₽</button>
+										<div class="filter__item-content">
+											<div class="filter__item-box filter__range-wrapper">
+												<div class="filter__range-fields">
+													<label class="filter__range-field">
+														<input class="filter__range-input" type="number" min="100" max="16800" placeholder="100">
+													</label>
+													<span class="filter__range-separator">-</span>
+													<label class="filter__range-field">
+														<input class="filter__range-input" type="number" min="100" max="16800" placeholder="16800">
+													</label>
+												</div>
+												<div class="filter__range-box">
+													<div class="filter__range-slider"> </div>
+												</div>
+												<div class="filter__range-values">
+													<span class="filter__range-value">100 ₽</span>
+													<span class="filter__range-value">16 800 ₽</span>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="filter__item">
+										<button class="filter__item-btn">Цвет</button>
+										<div class="filter__item-content">
+											<div class="filter__item-box filter__checkbox-wrapper">
+												<label class="filter__ckeckbox-field">
+													<input class="filter__checkbox-input" type="checkbox">
+													<span class="filter__checkbox-text">Серый</span>
+												</label>
+												<label class="filter__ckeckbox-field">
+													<input class="filter__checkbox-input" type="checkbox">
+													<span class="filter__checkbox-text">Бежевый</span>
+												</label>
+												<label class="filter__ckeckbox-field">
+													<input class="filter__checkbox-input" type="checkbox">
+													<span class="filter__checkbox-text">Чёрный</span>
+												</label>
+												<label class="filter__ckeckbox-field">
+													<input class="filter__checkbox-input" type="checkbox">
+													<span class="filter__checkbox-text">Белый</span>
+												</label>
+												<label class="filter__ckeckbox-field">
+													<input class="filter__checkbox-input" type="checkbox">
+													<span class="filter__checkbox-text">Коричневый</span>
+												</label>
+											</div>
+										</div>
+									</div>
+									<button class="filter__btn">Сбросить все</button>
+								</div>
+								<button class="filter__close-btn" type="button">
+									<svg class="filter__close-icon">
+										<use xlink:href="..//assets/templates/v1/img/sprite.svg#close"> </use>
+									</svg>
+								</button>
+							</div>
+						</div>
+						<div class="catalog__inner">
+							<div class="catalog__controls">
+								<p class="catalog__count">Найдено 764 товара</p>
+								<div class="catalog__btns">
+									<button class="catalog__btn catalog__filter-btn">
+										<svg class="catalog__btn-icon">
+											<use xlink:href=".//assets/templates/v1/img/sprite.svg#filter"> </use>
+										</svg>
+										<span class="catalog__btn-text">Фильтр</span>
+									</button>
+									<button class="catalog__btn catalog__sort-btn">
+										<svg class="catalog__btn-icon">
+											<use xlink:href=".//assets/templates/v1/img/sprite.svg#sort"> </use>
+										</svg>
+										<span class="catalog__btn-text">По умолчанию</span>
+									</button>
+								</div>
+							</div>
+							<div class="catalog__products">
+								<div class="catalog__product product">
+									<a class="product__link" href="#"></a>
+									<div class="product__box">
+										<div class="product__promo">
+											<img class="product__img" src=".//assets/templates/v1/img/product-1.jpg" alt="#">
+											<ul class="product__tags">
+												<li class="product__tag product__tag--new">Новинка</li>
+											</ul>
+										</div>
+										<ul class="product__markets">
+											<li class="product__market">
+												<a class="product__market-link" href="#">
+													<svg class="product__market-icon">
+														<use xlink:href=".//assets/templates/v1/img/multi.svg#ozon"> </use>
+													</svg>
+												</a>
+											</li>
+											<li class="product__market">
+												<a class="product__market-link" href="#">
+													<svg class="product__market-icon">
+														<use xlink:href=".//assets/templates/v1/img/multi.svg#wb"> </use>
+													</svg>
+												</a>
+											</li>
+											<li class="product__market">
+												<a class="product__market-link" href="#">
+													<svg class="product__market-icon">
+														<use xlink:href=".//assets/templates/v1/img/multi.svg#ym"> </use>
+													</svg>
+												</a>
+											</li>
+										</ul>
+									</div>
+									<span class="product__price">16 800 ₽</span>
+									<p class="product__name">Каркас 4 ступени с сеткой ПВЛ</p>
+									<button class="product__btn">
+										<span class="product__btn-text">Купить</span>
+										<svg class="product__btn-icon">
+											<use xlink:href=".//assets/templates/v1/img/sprite.svg#cart"> </use>
+										</svg>
+									</button>
+								</div>
+								<div class="catalog__product product">
+									<a class="product__link" href="#"></a>
+									<div class="product__box">
+										<div class="product__promo">
+											<img class="product__img" src=".//assets/templates/v1/img/product-1.jpg" alt="#">
+											<ul class="product__tags">
+												<li class="product__tag product__tag--sale">Акция</li>
+											</ul>
+										</div>
+										<ul class="product__markets">
+											<li class="product__market">
+												<a class="product__market-link" href="#">
+													<svg class="product__market-icon">
+														<use xlink:href=".//assets/templates/v1/img/multi.svg#ozon"> </use>
+													</svg>
+												</a>
+											</li>
+											<li class="product__market">
+												<a class="product__market-link" href="#">
+													<svg class="product__market-icon">
+														<use xlink:href=".//assets/templates/v1/img/multi.svg#wb"> </use>
+													</svg>
+												</a>
+											</li>
+											<li class="product__market">
+												<a class="product__market-link" href="#">
+													<svg class="product__market-icon">
+														<use xlink:href=".//assets/templates/v1/img/multi.svg#ym"> </use>
+													</svg>
+												</a>
+											</li>
+										</ul>
+									</div>
+									<span class="product__price">11 100 ₽</span>
+									<p class="product__name">Мангал Малый с крышкой (длина 600)</p>
+									<button class="product__btn">
+										<span class="product__btn-text">Купить</span>
+										<svg class="product__btn-icon">
+											<use xlink:href=".//assets/templates/v1/img/sprite.svg#cart"> </use>
+										</svg>
+									</button>
+								</div>
+								<div class="catalog__product product">
+									<a class="product__link" href="#"></a>
+									<div class="product__box">
+										<div class="product__promo">
+											<img class="product__img" src=".//assets/templates/v1/img/product-1.jpg" alt="#">
+											<ul class="product__tags">
+												<li class="product__tag product__tag--sale">Акция</li>
+												<li class="product__tag product__tag--recommend">Рекомендуем</li>
+											</ul>
+										</div>
+										<ul class="product__markets">
+											<li class="product__market">
+												<a class="product__market-link" href="#">
+													<svg class="product__market-icon">
+														<use xlink:href=".//assets/templates/v1/img/multi.svg#ozon"> </use>
+													</svg>
+												</a>
+											</li>
+											<li class="product__market">
+												<a class="product__market-link" href="#">
+													<svg class="product__market-icon">
+														<use xlink:href=".//assets/templates/v1/img/multi.svg#wb"> </use>
+													</svg>
+												</a>
+											</li>
+											<li class="product__market">
+												<a class="product__market-link" href="#">
+													<svg class="product__market-icon">
+														<use xlink:href=".//assets/templates/v1/img/multi.svg#ym"> </use>
+													</svg>
+												</a>
+											</li>
+										</ul>
+									</div>
+									<span class="product__price">7 500 ₽</span>
+									<p class="product__name">Мангал разборный 800</p>
+									<button class="product__btn">
+										<span class="product__btn-text">Купить</span>
+										<svg class="product__btn-icon">
+											<use xlink:href=".//assets/templates/v1/img/sprite.svg#cart"> </use>
+										</svg>
+									</button>
+								</div>
+								<div class="catalog__product product">
+									<a class="product__link" href="#"></a>
+									<div class="product__box">
+										<div class="product__promo">
+											<img class="product__img" src=".//assets/templates/v1/img/product-1.jpg" alt="#">
+											<ul class="product__tags">
+												<li class="product__tag product__tag--new">Новинка</li>
+												<li class="product__tag product__tag--sale">Акция</li>
+												<li class="product__tag product__tag--recommend">Рекомендуем</li>
+											</ul>
+										</div>
+										<ul class="product__markets">
+											<li class="product__market">
+												<a class="product__market-link" href="#">
+													<svg class="product__market-icon">
+														<use xlink:href=".//assets/templates/v1/img/multi.svg#ozon"> </use>
+													</svg>
+												</a>
+											</li>
+											<li class="product__market">
+												<a class="product__market-link" href="#">
+													<svg class="product__market-icon">
+														<use xlink:href=".//assets/templates/v1/img/multi.svg#wb"> </use>
+													</svg>
+												</a>
+											</li>
+											<li class="product__market">
+												<a class="product__market-link" href="#">
+													<svg class="product__market-icon">
+														<use xlink:href=".//assets/templates/v1/img/multi.svg#ym"> </use>
+													</svg>
+												</a>
+											</li>
+										</ul>
+									</div>
+									<span class="product__price">1 600 ₽</span>
+									<p class="product__name">Подстолье в стиле ЛОФТ 700х590 из трубы 50х25</p>
+									<button class="product__btn">
+										<span class="product__btn-text">Купить</span>
+										<svg class="product__btn-icon">
+											<use xlink:href=".//assets/templates/v1/img/sprite.svg#cart"> </use>
+										</svg>
+									</button>
+								</div>
+								<div class="catalog__product product">
+									<a class="product__link" href="#"></a>
+									<div class="product__box">
+										<div class="product__promo">
+											<img class="product__img" src=".//assets/templates/v1/img/product-1.jpg" alt="#">
+											<ul class="product__tags">
+												<li class="product__tag product__tag--recommend">Рекомендуем</li>
+											</ul>
+										</div>
+										<ul class="product__markets">
+											<li class="product__market">
+												<a class="product__market-link" href="#">
+													<svg class="product__market-icon">
+														<use xlink:href=".//assets/templates/v1/img/multi.svg#ozon"> </use>
+													</svg>
+												</a>
+											</li>
+											<li class="product__market">
+												<a class="product__market-link" href="#">
+													<svg class="product__market-icon">
+														<use xlink:href=".//assets/templates/v1/img/multi.svg#wb"> </use>
+													</svg>
+												</a>
+											</li>
+											<li class="product__market">
+												<a class="product__market-link" href="#">
+													<svg class="product__market-icon">
+														<use xlink:href=".//assets/templates/v1/img/multi.svg#ym"> </use>
+													</svg>
+												</a>
+											</li>
+										</ul>
+									</div>
+									<span class="product__price">4 500 ₽</span>
+									<p class="product__name">Скамья с подлокотником 1.2 м</p>
+									<button class="product__btn">
+										<span class="product__btn-text">Купить</span>
+										<svg class="product__btn-icon">
+											<use xlink:href=".//assets/templates/v1/img/sprite.svg#cart"> </use>
+										</svg>
+									</button>
+								</div>
+								<div class="catalog__product product">
+									<a class="product__link" href="#"></a>
+									<div class="product__box">
+										<div class="product__promo">
+											<img class="product__img" src=".//assets/templates/v1/img/product-1.jpg" alt="#">
+											<ul class="product__tags">
+												<li class="product__tag product__tag--new">Новинка</li>
+												<li class="product__tag product__tag--sale">Акция</li>
+											</ul>
+										</div>
+										<ul class="product__markets">
+											<li class="product__market">
+												<a class="product__market-link" href="#">
+													<svg class="product__market-icon">
+														<use xlink:href=".//assets/templates/v1/img/multi.svg#ozon"> </use>
+													</svg>
+												</a>
+											</li>
+											<li class="product__market">
+												<a class="product__market-link" href="#">
+													<svg class="product__market-icon">
+														<use xlink:href=".//assets/templates/v1/img/multi.svg#wb"> </use>
+													</svg>
+												</a>
+											</li>
+											<li class="product__market">
+												<a class="product__market-link" href="#">
+													<svg class="product__market-icon">
+														<use xlink:href=".//assets/templates/v1/img/multi.svg#ym"> </use>
+													</svg>
+												</a>
+											</li>
+										</ul>
+									</div>
+									<span class="product__price">27 500 ₽</span>
+									<p class="product__name">Поленница 200х200х100</p>
+									<button class="product__btn">
+										<span class="product__btn-text">Купить</span>
+										<svg class="product__btn-icon">
+											<use xlink:href=".//assets/templates/v1/img/sprite.svg#cart"> </use>
+										</svg>
+									</button>
+								</div>
+							</div>
+							<div class="catalog__pagination catalog-pagination">
+								<button class="catalog-pagination__more-btn">
+									<svg class="catalog-pagination__more-icon">
+										<use xlink:href=".//assets/templates/v1/img/sprite.svg#load"> </use>
+									</svg>
+									<span class="catalog-pagination__more-text">Показать ещё</span>
+								</button>
+								<div class="catalog-pagination__controls">
+									<button class="catalog-pagination__arrow-btn catalog-pagination__arrow-btn--prev">
+										<svg class="catalog-pagination__arrow-icon">
+											<use xlink:href=".//assets/templates/v1/img/sprite.svg#prev"> </use>
+										</svg>
+										<span class="catalog-pagination__arrow-text">Назад</span>
+									</button>
+									<div class="catalog-pagination__bullets">
+										<button class="catalog-pagination__bullet-btn is-active">1</button>
+										<button class="catalog-pagination__bullet-btn">2</button>
+										<button class="catalog-pagination__bullet-btn">3</button>
+										<span class="catalog-pagination__ellipsis">...</span>
+										<button class="catalog-pagination__bullet-btn">42</button>
+									</div>
+									<button class="catalog-pagination__arrow-btn catalog-pagination__arrow-btn--next">
+										<span class="catalog-pagination__arrow-text">Вперёд</span>
+										<svg class="catalog-pagination__arrow-icon">
+											<use xlink:href=".//assets/templates/v1/img/sprite.svg#next"> </use>
+										</svg>
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<div class="catalog-descr">
+				<div class="container">
+					<div class="catalog-descr__wrapper">
+						<div class="catalog-descr__inner service__content">
+							<h2 class="catalog-descr__title">Купить мангал по лучшей цене — широкий выбор, быстрая доставка</h2>
+							<div class="service__paragraphs">
+								<p class="service__paragraph">Приготовление шашлыков, стейков и овощей на мангале — это не просто процесс, а настоящее удовольствие. Выберите подходящую модель, и наслаждайтесь вкусом блюд, приготовленных на живом огне!</p>
+								<p class="service__paragraph">Если вы хотите купить мангал для вкусных шашлыков и уютных вечеров на природе, в нашем каталоге вы найдёте всё необходимое. Мы предлагаем широкий выбор мангалов — от компактных складных моделей до прочных стационарных конструкций из стали и чугуна. Каждый мангал разработан с учётом удобства, долговечности и безопасности при использовании.</p>
+							</div>
+							<div class="service__roll service-roll">
+								<h3 class="service-roll__name">Почему выбирают нас:</h3>
+								<ul class="service-roll__list service-roll__list--disc">
+									<li class="service-roll__unit">Собственное производство и контроль качества.</li>
+									<li class="service-roll__unit">Выгодные цены без посредников.</li>
+									<li class="service-roll__unit">Быстрая доставка по всей Беларуси / России / СНГ (укажи нужное).</li>
+									<li class="service-roll__unit">Гарантия на всю продукцию.</li>
+								</ul>
+							</div>
+							<div class="service__paragraphs">
+								<p class="service__paragraph">Приготовление шашлыков, стейков и овощей на мангале — это не просто процесс, а настоящее удовольствие. Выберите подходящую модель, и наслаждайтесь вкусом блюд, приготовленных на живом огне!</p>
+								<p class="service__paragraph">Если вы хотите купить мангал для вкусных шашлыков и уютных вечеров на природе, в нашем каталоге вы найдёте всё необходимое. Мы предлагаем широкий выбор мангалов — от компактных складных моделей до прочных стационарных конструкций из стали и чугуна. Каждый мангал разработан с учётом удобства, долговечности и безопасности при использовании.</p>
+							</div>
+							<div class="service__roll service-roll">
+								<h3 class="service-roll__name">Преимущества наших мангалов</h3>
+								<ol class="service-roll__list service-roll__list--num">
+									<li class="service-roll__unit">Долговечность и прочность. Мы используем только качественную сталь и надёжные крепления.</li>
+									<li class="service-roll__unit">Удобство эксплуатации. Лёгкая сборка и разборка, комфортная высота, эргономичный дизайн.</li>
+									<li class="service-roll__unit">Разнообразие моделей. С крышкой, решёткой, полкой, колёсиками — для любых условий и задач.</li>
+									<li class="service-roll__unit">Выгодная цена. Мы предлагаем мангалы недорого — напрямую от производителя, без наценок посредников.</li>
+									<li class="service-roll__unit">Быстрая доставка по всей Беларуси / России (указать нужное).</li>
+								</ol>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<section class="section cta">
+				<div class="container">
+					<div class="cta__holder cta-bg-default">
+						<div class="cta__content">
+							<h2 class="cta__title">Бесплатная консультация</h2>
+							<p class="cta__text">Оставьте заявку, и наши специалисты свяжутся с вами в течение дня</p>
+						</div>
+						<form class="cta__form">
+							<label class="cta__field">
+								<input class="cta__input" type="text" placeholder="Имя">
+							</label>
+							<label class="cta__field" data-phone>
+								<input class="cta__input" type="tel" placeholder="+7 (___) ___-__-__">
+							</label>
+							<label class="cta__agree cta-agree">
+								<input class="cta-agree__input" type="checkbox">
+								<span class="cta-agree__text">Даю согласие на обработку данных</span>
+							</label>
+							<button class="cta__btn">
+								<span class="cta__btn-text">Оставить заявку</span>
+								<svg class="cta__btn-icon">
+									<use xlink:href=".//assets/templates/v1/img/sprite.svg#more"> </use>
+								</svg>
+							</button>
+						</form>
+					</div>
+				</div>
+			</section>
+		</main>
+		<footer class="footer">
+			<div class="container">
+				<div class="footer__wrapper">
+					<div class="footer__promo">
+						<a class="footer__logo footer-logo__link" href="#">
+							<svg class="footer-logo__icon">
+								<use xlink:href=".//assets/templates/v1/img/multi.svg#logo"> </use>
+							</svg>
+						</a>
+						<address class="footer__address">Санкт-Петербург, ул. Промышленная, 12</address>
+					</div>
+					<div class="footer__inner">
+						<nav class="footer__menu footer-menu__nav">
+							<div class="footer__item footer-item">
+								<a class="footer-item__name" href="#">Каталог</a>
+								<ul class="footer-menu__list">
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Мебельный лофт</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Мангалы</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Поленницы</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Для крыльца</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Скамейки</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Ворота и калитки</a>
+									</li>
+								</ul>
+							</div>
+							<div class="footer__item footer-item">
+								<p class="footer-item__name">О компании</p>
+								<ul class="footer-menu__list">
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Каталог</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Услуги</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Цены</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Наши работы</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">О нас</a>
+									</li>
+									<li class="footer-menu__unit">
+										<a class="footer-menu__link" href="#">Контакты</a>
+									</li>
+								</ul>
+							</div>
+						</nav>
+						<div class="footer__item footer-item">
+							<p class="footer-item__name">Контакты</p>
+							<div class="footer__contacts">
+								<a class="footer__contact-link" href="tel:+74951234567">+7 (495) 123-45-67</a>
+								<a class="footer__contact-link" href="mailto:info@monodom.ru">info@monodom.ru</a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="footer__info">
+					<p class="footer__copyright">© 2025 «Монодом - дом с душой»</p>
+					<a class="footer__author" href="#" rel="author">Разработка сайта - Pasternak.DEV </a>
+				</div>
+			</div>
+		</footer>
+	</div>
+</body>
+
+</html>

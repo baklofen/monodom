@@ -1,0 +1,104 @@
+extends ./base/_default 
+
+block content
+  section.services
+    .container
+      .promo
+        nav.promo__breadcrumbs.breadcrumbs
+          ul.breadcrumbs__list
+            li.breadcrumbs__unit
+              a.breadcrumbs__link(href="#") Главная
+            li.breadcrumbs__unit
+              a.breadcrumbs__link.is-active(href="#") Услуги
+        h1.promo__title Услуги
+      .services__tabs
+        button.services__tab-btn.is-active(data-tab-btn) Все
+        button.services__tab-btn(data-tab-btn) Проектирование
+        button.services__tab-btn(data-tab-btn) Строительство
+        button.services__tab-btn(data-tab-btn) Монтаж
+      .services__tab-inner
+        .services__tab-item.services__inner.is-active(data-tab-item)
+          .services__item.services-item
+            a.services-item__link(href="#")
+              img.services-item__img(src="./img/services-1.jpg", alt="#")
+              .services-item__content
+                p.services-item__title Монтаж заборов «под ключ»
+                p.services-item__text Монтаж заборов из 3Д-сетки, профлиста, евроштакетника любой сложности «под ключ» в СПб и области
+                svg.services-item__icon
+                  use(xlink:href="./img/sprite.svg#more") 
+          .services__item.services-item
+            a.services-item__link(href="#")
+              img.services-item__img(src="./img/services-1.jpg", alt="#")
+              .services-item__content
+                p.services-item__title Изготовление и монтаж лестниц
+                p.services-item__text Изготовление и монтаж лестниц от производителя из качественных материалов
+                svg.services-item__icon
+                  use(xlink:href="./img/sprite.svg#more") 
+          .services__item.services-item
+            a.services-item__link(href="#")
+              img.services-item__img(src="./img/services-1.jpg", alt="#")
+              .services-item__content
+                p.services-item__title Изготовление мангалов
+                p.services-item__text Продажа и изготовление мангалов на заказ от производителя из высококачественной стали
+                svg.services-item__icon
+                  use(xlink:href="./img/sprite.svg#more") 
+          .services__item.services-item
+            a.services-item__link(href="#")
+              img.services-item__img(src="./img/services-1.jpg", alt="#")
+              .services-item__content
+                p.services-item__title Строительство фундаментов
+                p.services-item__text Монтаж фундаментов либо сложности и в любых условиях
+                svg.services-item__icon
+                  use(xlink:href="./img/sprite.svg#more") 
+        .services__tab-item.services__inner(data-tab-item)
+          .services__item.services-item
+            a.services-item__link(href="#")
+              img.services-item__img(src="./img/services-1.jpg", alt="#")
+              .services-item__content
+                p.services-item__title Монтаж заборов «под ключ»
+                p.services-item__text Монтаж заборов из 3Д-сетки, профлиста, евроштакетника любой сложности «под ключ» в СПб и области
+                svg.services-item__icon
+                  use(xlink:href="./img/sprite.svg#more") 
+          .services__item.services-item
+            a.services-item__link(href="#")
+              img.services-item__img(src="./img/services-1.jpg", alt="#")
+              .services-item__content
+                p.services-item__title Изготовление и монтаж лестниц
+                p.services-item__text Изготовление и монтаж лестниц от производителя из качественных материалов
+                svg.services-item__icon
+                  use(xlink:href="./img/sprite.svg#more") 
+        .services__tab-item.services__inner(data-tab-item)
+          .services__item.services-item
+            a.services-item__link(href="#")
+              img.services-item__img(src="./img/services-1.jpg", alt="#")
+              .services-item__content
+                p.services-item__title Монтаж заборов «под ключ»
+                p.services-item__text Монтаж заборов из 3Д-сетки, профлиста, евроштакетника любой сложности «под ключ» в СПб и области
+                svg.services-item__icon
+                  use(xlink:href="./img/sprite.svg#more") 
+        .services__tab-item.services__inner(data-tab-item)
+          .services__item.services-item
+            a.services-item__link(href="#")
+              img.services-item__img(src="./img/services-1.jpg", alt="#")
+              .services-item__content
+                p.services-item__title Монтаж заборов «под ключ»
+                p.services-item__text Монтаж заборов из 3Д-сетки, профлиста, евроштакетника любой сложности «под ключ» в СПб и области
+                svg.services-item__icon
+                  use(xlink:href="./img/sprite.svg#more") 
+          .services__item.services-item
+            a.services-item__link(href="#")
+              img.services-item__img(src="./img/services-1.jpg", alt="#")
+              .services-item__content
+                p.services-item__title Изготовление и монтаж лестниц
+                p.services-item__text Изготовление и монтаж лестниц от производителя из качественных материалов
+                svg.services-item__icon
+                  use(xlink:href="./img/sprite.svg#more") 
+          .services__item.services-item
+            a.services-item__link(href="#")
+              img.services-item__img(src="./img/services-1.jpg", alt="#")
+              .services-item__content
+                p.services-item__title Изготовление мангалов
+                p.services-item__text Продажа и изготовление мангалов на заказ от производителя из высококачественной стали
+                svg.services-item__icon
+                  use(xlink:href="./img/sprite.svg#more") 
+  include ./components/_cta-default

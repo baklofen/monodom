@@ -1,0 +1,181 @@
+.about {
+  &__holder {
+    display: flex;
+    flex-wrap: wrap;
+
+    padding: 40px;
+
+    border-radius: 12px;
+    background-color: #2d2f30;
+    gap: 40px 20px;
+
+    @include desktop {
+      padding: 32px 20px;
+      gap: 24px 20px;
+    }
+
+    @include landscape {
+      flex-direction: column;
+    }
+  }
+  &__content {
+    width: calc(50% - 10px);
+
+    @include landscape {
+      width: 100%;
+    }
+  }
+  &__title {
+    margin: 0 0 40px;
+
+    letter-spacing: -0.01em;
+
+    opacity: 0.6;
+    color: var(--white);
+
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+
+    @include desktop {
+      margin: 0 0 24px;
+
+      font-size: 14px;
+    }
+  }
+  &__subtitle {
+    margin: 0 0 20px;
+
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.1;
+
+    @include desktop {
+      margin: 0 0 12px;
+
+      font-size: 32px;
+    }
+  }
+  &__subtitle-text--default {
+    color: var(--white);
+  }
+  &__subtitle-text-accent {
+    position: relative;
+    z-index: 1;
+
+    &::before {
+      position: absolute;
+      z-index: -1;
+      right: -6px;
+      bottom: 2px;
+      left: -6px;
+
+      height: 44px;
+
+      content: '';
+
+      border-radius: 8px;
+
+      background-color: var(--yellow-500);
+
+      @include desktop {
+        right: -4px;
+        left: -4px;
+
+        height: 34px;
+      }
+    }
+  }
+  &__info {
+  }
+  &__text {
+    color: var(--white);
+
+    font-size: 16px;
+    line-height: 1.5;
+
+    & + & {
+      margin: 12px 0 0;
+
+      @include landscape {
+        margin: 8px 0 0;
+      }
+    }
+
+    @include landscape {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  }
+  &__img {
+    width: calc(50% - 10px);
+
+    border-radius: 6px;
+
+    @include landscape {
+      width: 100%;
+    }
+  }
+  &__list {
+    display: flex;
+
+    width: 100%;
+    gap: 12px 20px;
+
+    @include desktop {
+      flex-wrap: wrap;
+    }
+  }
+  &__unit {
+    width: calc(25% - 15px);
+    padding: 24px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+
+    @include desktop {
+      padding: 20px;
+    }
+
+    @include desktop {
+      width: calc(50% - 10px);
+    }
+
+    @include phone {
+      width: 100%;
+    }
+  }
+  &__unit-value {
+    display: block;
+
+    margin: 0 0 72px;
+
+    letter-spacing: -0.01em;
+
+    color: var(--white);
+
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 1;
+
+    @include desktop {
+      margin: 0 0 24px;
+
+      font-size: 42px;
+      line-height: 1;
+    }
+  }
+  &__unit-text {
+    opacity: 0.8;
+    color: var(--white);
+
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    @include landscape {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  }
+}

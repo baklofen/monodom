@@ -1,0 +1,24 @@
+# Изменения только для dev — не деплоятся (PROTOCOL.md, раздел 9).
+# Формат: тип:ключ (ключи — PROTOCOL.md, раздел 3); * в конце — префикс; # — комментарий.
+# Ведёт admin-modx.
+
+# MCP на dev (modx3mcp, установлен из core/packages через gitify package:install --local).
+# Если на prod modx3mcp поставил человек (свой токен, MCP prod) — релизами не переносится и не удаляется.
+package:modx3mcp*
+setting:modxmcp.*                 # enabled=1, disabled_groups пусто (все группы), api_token
+# namespace modxmcp, пункты меню modxmcp / modxmcp_graph — часть пакета
+
+# Настройки окружения (значения из .env через ${VAR} в project.yaml)
+setting:site_url
+setting:web:site_url
+setting:web:http_host
+setting:web:base_url
+
+# Конфиги окружения
+file:core/config/config.inc.php
+file:config.core.php
+file:*/config.core.php
+
+# Окружение dev вне сайта (на prod не переносится): infra/ (nginx, Caddy, Dockerfile), /etc/hosts хоста,
+# доверие локальному CA Caddy (caddy-root.crt, NODE_EXTRA_CA_CERTS для MCP).
+# Требования к nginx/Apache prod, если они нужны сайту, — в docs/agents/deploy-backlog.md.

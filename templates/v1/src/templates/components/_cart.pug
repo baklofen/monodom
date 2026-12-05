@@ -1,0 +1,61 @@
+section.cart
+  .container
+    .promo
+      nav.promo__breadcrumbs.breadcrumbs
+        ul.breadcrumbs__list
+          li.breadcrumbs__unit
+            a.breadcrumbs__link(href="#") Главная
+          li.breadcrumbs__unit
+            a.breadcrumbs__link.is-active(href="#") Корзина
+      h1.promo__title Корзина
+    .cart__wrapper
+      .cart__inner
+        .cart__item.cart-item
+          img.cart-item__img(src="./img/card-1.jpg", alt="#")
+          .cart-item__content
+            .cart-item__info
+              p.cart-item__title Каркас 4 ступени с сеткой ПВЛ
+              span.cart-item__price 16 800 ₽
+            .cart-item__controls
+              .cart-item__counter
+                .cart-item__counter-btns
+                  button.cart-item__counter-btn(data-js-counter-minus)
+                    svg.cart-item__counter-icon
+                      use(xlink:href="./img/sprite.svg#minus") 
+                  button.cart-item__counter-btn(data-js-counter-plus)
+                    svg.cart-item__counter-icon
+                      use(xlink:href="./img/sprite.svg#plus") 
+                input.cart-item__counter-input(type="number", value="1", data-js-counter)
+              button.cart-item__remove-btn
+                svg.cart-item__remove-icon
+                  use(xlink:href="./img/sprite.svg#remove") 
+        .cart__item.cart-item
+          img.cart-item__img(src="./img/card-1.jpg", alt="#")
+          .cart-item__content
+            .cart-item__info
+              p.cart-item__title Подстолье в стиле ЛОФТ 700х590 из трубы 50х25
+              span.cart-item__price 3 600 ₽
+            .cart-item__controls
+              .cart-item__counter
+                .cart-item__counter-btns
+                  button.cart-item__counter-btn(data-js-counter-minus)
+                    svg.cart-item__counter-icon
+                      use(xlink:href="./img/sprite.svg#minus") 
+                  button.cart-item__counter-btn(data-js-counter-plus)
+                    svg.cart-item__counter-icon
+                      use(xlink:href="./img/sprite.svg#plus") 
+                input.cart-item__counter-input(type="text", value="1", data-js-counter)
+              button.cart-item__remove-btn
+                svg.cart-item__remove-icon
+                  use(xlink:href="./img/sprite.svg#remove") 
+      .cart__total.cart-total
+        h2.cart-total__title Итого
+        dl.cart-total__list
+          dt.cart-total__unit-name Количество товаров
+          dd.cart-total__unit-data 3
+          dt.cart-total__unit-name Сумма
+          dd.cart-total__unit-data 16 800 ₽
+          dt.cart-total__unit-name Сумма заказа
+          dd.cart-total__unit-data 16 800 ₽
+        button.cart-total__btn Перейти к оформлению
+        

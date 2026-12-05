@@ -1,0 +1,61 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+ul {
+  padding: 0;
+
+  list-style: none;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+li {
+  margin: 0;
+
+  font-size: inherit;
+}
+
+cite,
+address {
+  font-style: normal;
+}
+
+img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+}
+
+picture,
+svg {
+  display: block;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  display: inline-block;
+
+  text-decoration: none;
+
+  color: inherit;
+}

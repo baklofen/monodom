@@ -1,0 +1,27 @@
+@mixin desktop {
+  @media (max-width: 1400px) { @content; }
+}
+
+@mixin notebook {
+  @media (max-width: 1200px) { @content; }
+}
+
+@mixin landscape {
+  @media (max-width: 992px) { @content; }
+}
+
+@mixin portrait {
+  @media (max-width: 768px) { @content; }
+}
+
+@mixin phone {
+  @media (max-width: 576px) { @content; }
+}
+
+@mixin hover {
+  @media (hover: hover) { @content; }
+}
+
+@mixin hovernone {
+  @media (hover: none) { @content; }
+}

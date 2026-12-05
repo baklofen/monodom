@@ -1,0 +1,6 @@
+# Владельцы элементов MODX (PROTOCOL.md, раздел 6).
+# Элемент без записи и не из пакета — legacy: без задачи не трогать.
+templates: {}
+chunks: {}
+snippets: {}
+plugins: {}

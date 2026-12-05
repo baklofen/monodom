@@ -1,0 +1,60 @@
+# Модели агентов. Единственное место, где они задаются.
+# После правки: python3 .agents/kit/build-agents.py
+#
+# OpenCode: подходит любая модель любого подключённого провайдера (Anthropic, OpenAI, Google, OpenRouter,
+# MiniMax, GLM, локальные Ollama/LM Studio…) с поддержкой tool calling. id вида "провайдер/модель",
+# проверить — `opencode models` или /models в TUI. Пустая строка "" — агент берёт модель текущей сессии.
+# Активный профиль выбирается в [opencode].profile; профиль "direct" — для прямых ключей
+# Anthropic и OpenAI (id проверить после подключения провайдера, у прямых провайдеров они без "openrouter/").
+# Модели без прямого провайдера (Gemini, GLM, DeepSeek) в профиле direct остаются через OpenRouter.
+
+[opencode]
+profile = "openrouter"
+
+[opencode.openrouter]
+modx-lead          = "openrouter/anthropic/claude-sonnet-5.5"
+modx-architect     = "minimax/MiniMax-M4"
+frontend-developer = "openrouter/tencent/hy4-flash"
+modx-developer     = "opencode-go/deepseek-v4.1-flash"
+backend-developer  = "opencode-go/glm-5.3"
+content-manager    = "openrouter/tencent/hy4-flash"
+seo-manager        = "opencode-go/gpt-6-luna"
+qa-engineer        = "opencode-go/qwen3.7-plus"
+devops-engineer    = "minimax/MiniMax-M4"
+
+[opencode.direct]
+modx-lead          = "anthropic/claude-sonnet-5-5"
+modx-architect     = "minimax/MiniMax-M4"
+frontend-developer = "openrouter/google/gemini-3.6-flash"
+modx-developer     = "minimax/MiniMax-M4"
+backend-developer  = "minimax/MiniMax-M4"
+content-manager    = "openrouter/google/gemini-3.6-flash"
+seo-manager        = "openai/gpt-6-luna"
+qa-engineer        = "openrouter/google/gemini-3.6-flash"
+devops-engineer    = "minimax/MiniMax-M4"
+
+# Claude Code работает только с моделями Claude: sonnet | opus | haiku | inherit | полный id.
+# Роли на дешёвых моделях в OpenCode здесь тоже sonnet: haiku хуже держит длинные скиллы.
+# Сэкономить — поставьте haiku у content-manager и qa-engineer и проверьте на задаче.
+[claude]
+modx-lead          = "sonnet"
+modx-architect     = "sonnet"
+frontend-developer = "sonnet"
+modx-developer     = "sonnet"
+backend-developer  = "sonnet"
+content-manager    = "sonnet"
+seo-manager        = "sonnet"
+qa-engineer        = "sonnet"
+devops-engineer    = "sonnet"
+
+# Codex работает с моделями OpenAI. Значение: "модель" или "модель:усилие" (low|medium|high|xhigh).
+# Координатор в Codex — основная сессия (AGENTS.md), отдельный файл для него не создаётся.
+[codex]
+modx-architect     = "gpt-6.2-sol:medium"
+frontend-developer = "gpt-6-luna:high"
+modx-developer     = "gpt-6.2-sol:medium"
+backend-developer  = "gpt-6.2-sol:medium"
+content-manager    = "gpt-6-luna:high"
+seo-manager        = "gpt-6-luna:high"
+qa-engineer        = "gpt-6-luna:high"
+devops-engineer    = "gpt-6.2-sol:high"

@@ -1,0 +1,29 @@
+# Общий прокси для всех MODX-проектов на машине: один Caddy на 80/443 и один локальный CA.
+# Не запускать отсюда: scripts/dev-proxy.sh копирует файл в ~/modx-proxy/ и поднимает стек там.
+# Проекты подключают свой сервис web к сети modx-proxy и метками caddy.* объявляют домен
+# (docker-compose.yml проекта) — прокси подхватывает их сам, без правки конфигов.
+name: modx-proxy
+
+services:
+  caddy:
+    image: lucaslorentz/caddy-docker-proxy:2.9
+    environment:
+      CADDY_INGRESS_NETWORKS: modx-proxy
+    ports:
+      - "${PROXY_BIND_IP:-0.0.0.0}:80:80"
+      - "${PROXY_BIND_IP:-0.0.0.0}:443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - caddy_data:/data
+    networks: [modx-proxy]
+    restart: unless-stopped
+    labels:
+      # Глобальная опция Caddy: CA не ставить в хранилище контейнера (доверие — на хосте и macOS, README)
+      caddy.skip_install_trust: ""
+
+networks:
+  modx-proxy:
+    external: true
+
+volumes:
+  caddy_data:
